@@ -1,0 +1,27 @@
+# ATMOS – konfigurace Apache pro shared hosting (Hostify)
+AddDefaultCharset UTF-8
+DirectoryIndex index.php
+
+<IfModule mod_autoindex.c>
+    IndexIgnore *
+</IfModule>
+
+RewriteEngine On
+
+# HTTPS přesměrování – na localhostu zůstává HTTP (a respektujeme reverzní proxy).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^\[::1\](:[0-9]+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# Zakázané složky a soubory – nikdy je nevystavovat veřejně.
+RewriteRule ^(?:src|sql|views|config)(?:/|$) - [F,L,NC]
+RewriteRule ^\.git(?:/|$) - [F,L,NC]
+RewriteRule (?:^|/)(?:config\.php|\.env|\.htaccess|.*\.log)$ - [F,L,NC]
+
+# Pretty URL – vše, co není skutečný soubor nebo složka, jde na front controller.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

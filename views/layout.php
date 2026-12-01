@@ -1,0 +1,95 @@
+<?php
+/**
+ * ATMOS – společná HTML kostra (tmavé téma, mobilní spodní navigace).
+ *
+ * @var string $pageTitle
+ * @var string $content Hotové HTML z view – obsah už je escapovaný na úrovni jednotlivých hodnot.
+ */
+declare(strict_types=1);
+?>
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="ATMOS – přehled počasí z více zdrojů">
+    <title><?= e($pageTitle) ?></title>
+    <?php if (defined('APP_URL')): ?>
+        <link rel="canonical" href="<?= e(rtrim(APP_URL, '/') . '/') ?>">
+    <?php endif; ?>
+    <link rel="stylesheet" href="<?= e(url('public/css/app.css')) ?>">
+    <script type="module" src="<?= e(url('public/js/app.js')) ?>"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Přeskočit na obsah</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="<?= e(url('/')) ?>" aria-label="ATMOS – zpět na přehled">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                <path d="M17 12h9M17 16h7M4 22h18a4 4 0 1 1-3.8 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>ATMOS</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Hlavní navigace">
+            <ul>
+                <li><a href="<?= e(url('/')) ?>">Dashboard</a></li>
+                <li><a href="<?= e(url('/map')) ?>">Mapy</a></li>
+                <li><a href="<?= e(url('/compare')) ?>">Porovnání</a></li>
+                <li><a href="<?= e(url('/history')) ?>">Historie</a></li>
+                <li><a href="<?= e(url('/alerts')) ?>">Výstrahy</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="container">
+    <?= $content ?>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>ATMOS · přehled počasí z více meteorologických zdrojů</p>
+        <p>Kostra aplikace (M1) · data a funkce se doplňují v dalších milnících</p>
+    </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Spodní navigace">
+    <ul>
+        <li>
+            <a href="<?= e(url('/')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="<?= e(url('/map')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span>Mapy</span>
+            </a>
+        </li>
+        <li>
+            <a href="<?= e(url('/compare')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9m6 11V4m4 16v-7m6 7V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Porovnání</span>
+            </a>
+        </li>
+        <li>
+            <a href="<?= e(url('/history')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5m4-1v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Historie</span>
+            </a>
+        </li>
+        <li>
+            <a href="<?= e(url('/alerts')) ?>">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Výstrahy</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>
