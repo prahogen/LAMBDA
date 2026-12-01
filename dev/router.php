@@ -12,7 +12,10 @@ $requestPath = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PH
 $requestPath = '/' . ltrim(rawurldecode($requestPath), '/');
 
 if ($publicRoot !== false) {
-    $file = realpath($publicRoot . $requestPath);
+    // Šablony odkazují soubory jako /public/css/app.css (na produkci je servíruje Apache),
+    // lokálně ale kořen webu ukazuje na public/, takže prefix /public odřízneme.
+    $assetPath = preg_replace('#^/public/#', '/', $requestPath) ?? $requestPath;
+    $file = realpath($publicRoot . $assetPath);
     // Kontrola prefixu brání čtení souborů mimo public/ (např. ../config.php).
     if (
         $file !== false
