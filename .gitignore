@@ -3,3 +3,7 @@
 .env
 .DS_Store
 Thumbs.db
+
+# Obsah souborové cache (složku ponecháme v repozitáři přes .gitkeep).
+/runtime/cache/*
+!/runtime/cache/.gitkeep

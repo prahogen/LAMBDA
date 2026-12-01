@@ -82,6 +82,60 @@ function format_speed(?float $value): string
 }
 
 /**
+ * Načte konfiguraci aplikace (lokální config.php, jinak vzor).
+ * Vrací true, když byl použit lokální config.php.
+ */
+function load_app_config(): bool
+{
+    if (defined('APP_CONFIG_LOADED')) {
+        return (bool) APP_CONFIG_LOADED;
+    }
+
+    $root = dirname(__DIR__);
+    $configFile = $root . '/config.php';
+    $localConfig = is_file($configFile);
+    require $localConfig ? $configFile : $root . '/config.example.php';
+
+    define('APP_CONFIG_LOADED', $localConfig);
+    date_default_timezone_set(defined('APP_TIMEZONE') ? (string) APP_TIMEZONE : 'Europe/Prague');
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+
+    return $localConfig;
+}
+
+/**
+ * Odešle JSON odpověď API a ukončí požadavek.
+ */
+function json_response(array $data, int $status = 200): never
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+
+    $json = json_encode(
+        $data,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
+    );
+
+    echo $json === false ? '{"error":"Chyba serializace odpovědi."}' : $json;
+    exit;
+}
+
+/**
+ * Vrátí ořezaný query parametr, nebo null když chybí / není skalární.
+ */
+function query_param(string $name): ?string
+{
+    $value = $_GET[$name] ?? null;
+    if (!is_string($value) && !is_int($value) && !is_float($value)) {
+        return null;
+    }
+
+    return trim((string) $value);
+}
+
+/**
  * Vyrendruje view uvnitř layoutu. Data jsou uvnitř view dostupná jako proměnné.
  * Výstup view je HTML od důvěryhodného kódu; všechny hodnoty se v view escapují přes e().
  */

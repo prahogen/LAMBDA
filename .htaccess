@@ -17,7 +17,7 @@ RewriteCond %{HTTP_HOST} !^\[::1\](:[0-9]+)?$ [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 
 # Zakázané složky a soubory – nikdy je nevystavovat veřejně.
-RewriteRule ^(?:src|sql|views|config)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:src|sql|views|config|dev|runtime)(?:/|$) - [F,L,NC]
 RewriteRule ^\.git(?:/|$) - [F,L,NC]
 RewriteRule (?:^|/)(?:config\.php|\.env|\.htaccess|.*\.log)$ - [F,L,NC]
 
