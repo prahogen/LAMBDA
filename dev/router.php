@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – router pro vestavěný PHP server (pouze lokální vývoj).
+ * LAMBDA – router pro vestavěný PHP server (pouze lokální vývoj).
  * Použití: php -S localhost:8000 dev/router.php
  * Statické soubory se berou z public/, vše ostatní obslouží index.php.
  * Na produkci se tento soubor nepoužívá (obstará .htaccess + Apache).

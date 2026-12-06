@@ -1,5 +1,5 @@
 /**
- * ATMOS – inicializace podle data-page na <body> (M3).
+ * LAMBDA – inicializace podle data-page na <body> (M3).
  *
  * Layout načítá tento modul v <head>, moduly se spouští až po parsování DOM.
  */

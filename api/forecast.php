@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – API proxy pro předpověď (GET ?lat=..&lon=..).
+ * LAMBDA – API proxy pro předpověď (GET ?lat=..&lon=..).
  * Funguje i při přímém přístupu na soubor i jako cíl routeru v index.php.
  */
 declare(strict_types=1);
@@ -38,6 +38,6 @@ try {
 
     json_response($forecast);
 } catch (Throwable $exception) {
-    error_log('ATMOS – forecast API selhalo: ' . $exception->getMessage());
+    error_log('LAMBDA – forecast API selhalo: ' . $exception->getMessage());
     json_response(['error' => 'Předpověď se momentálně nepodařilo načíst. Zkuste to prosím později.'], 502);
 }

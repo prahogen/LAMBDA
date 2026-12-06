@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – Jednoduchá cache s TTL.
+ * LAMBDA – Jednoduchá cache s TTL.
  * Primárně ukládá do tabulky api_cache, při výpadku DB plynule přechází na soubory.
  */
 declare(strict_types=1);
@@ -38,7 +38,7 @@ final class Cache
                 return null;
             } catch (Throwable $exception) {
                 self::$databaseUsable = false;
-                error_log('ATMOS – cache přes DB nedostupná, přepínám na soubory: ' . $exception->getMessage());
+                error_log('LAMBDA – cache přes DB nedostupná, přepínám na soubory: ' . $exception->getMessage());
             }
         }
 
@@ -74,7 +74,7 @@ final class Cache
                 return;
             } catch (Throwable $exception) {
                 self::$databaseUsable = false;
-                error_log('ATMOS – zápis cache do DB selhal, použiji soubory: ' . $exception->getMessage());
+                error_log('LAMBDA – zápis cache do DB selhal, použiji soubory: ' . $exception->getMessage());
             }
         }
 
@@ -147,7 +147,7 @@ final class Cache
 
             return $envelope['value'];
         } catch (Throwable $exception) {
-            error_log('ATMOS – čtení souborové cache selhalo: ' . $exception->getMessage());
+            error_log('LAMBDA – čtení souborové cache selhalo: ' . $exception->getMessage());
 
             return null;
         }
@@ -165,7 +165,7 @@ final class Cache
                 @file_put_contents($file, $envelope, LOCK_EX);
             }
         } catch (Throwable $exception) {
-            error_log('ATMOS – zápis souborové cache selhal: ' . $exception->getMessage());
+            error_log('LAMBDA – zápis souborové cache selhal: ' . $exception->getMessage());
         }
     }
 }

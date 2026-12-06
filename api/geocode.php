@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – API proxy pro geocoding (GET ?q=Praha).
+ * LAMBDA – API proxy pro geocoding (GET ?q=Praha).
  * Výsledky se cacheují na 24 hodin, aby se neplnily limity Open-Meteo.
  */
 declare(strict_types=1);
@@ -34,6 +34,6 @@ try {
 
     json_response(['results' => $results]);
 } catch (Throwable $exception) {
-    error_log('ATMOS – geocoding API selhalo: ' . $exception->getMessage());
+    error_log('LAMBDA – geocoding API selhalo: ' . $exception->getMessage());
     json_response(['error' => 'Vyhledávání lokalit je momentálně nedostupné.'], 502);
 }

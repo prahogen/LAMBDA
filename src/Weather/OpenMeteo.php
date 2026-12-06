@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – klient pro Open-Meteo (předpověď + geocoding).
+ * LAMBDA – klient pro Open-Meteo (předpověď + geocoding).
  * Normalizuje odpověď API do vlastní stabilní struktury.
  */
 declare(strict_types=1);

@@ -1,5 +1,5 @@
 /**
- * ATMOS – vlastní inline SVG ikony počasí (M3).
+ * LAMBDA – vlastní inline SVG ikony počasí (M3).
  *
  * Mapa WMO weather_code → ikona. Žádná externí knihovna, žádný innerHTML –
  * SVG se skládá přes createElementNS, takže se do DOM nedostane cizí markup.

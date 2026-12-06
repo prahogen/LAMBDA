@@ -1,4 +1,4 @@
-/* ATMOS – design tokens a základní rozvržení (M1). Mobile-first, tmavé téma. */
+/* LAMBDA – design tokens a základní rozvržení (M1). Mobile-first, tmavé téma. */
 
 :root {
     color-scheme: dark;
@@ -149,6 +149,19 @@ input {
     width: 28px;
     height: 28px;
     color: var(--color-accent);
+}
+
+/* Logo je doslova znak lambda. */
+.brand-mark--text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1;
+    transform: translateY(-1px);
 }
 
 .desktop-nav {
@@ -687,7 +700,7 @@ main.container {
     border-radius: 6px;
     background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-highlight) 50%, var(--skeleton-base) 75%);
     background-size: 200% 100%;
-    animation: atmos-shimmer 1.6s linear infinite;
+    animation: lambda-shimmer 1.6s linear infinite;
 }
 
 .skeleton--icon,
@@ -711,7 +724,7 @@ main.container {
     width: 60%;
 }
 
-@keyframes atmos-shimmer {
+@keyframes lambda-shimmer {
     from { background-position: 200% 0; }
     to { background-position: -200% 0; }
 }

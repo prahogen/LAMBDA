@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – tenký cURL wrapper pro serverová volání externích API.
+ * LAMBDA – tenký cURL wrapper pro serverová volání externích API.
  * Všechny chyby (timeout, HTTP stav, nevalidní JSON) končí výjimkou.
  */
 declare(strict_types=1);
@@ -29,7 +29,7 @@ final class Http
         }
 
         // User-Agent se bere z configu (MET_USER_AGENT je ponechán pro zpětnou kompatibilitu).
-        $userAgent = 'ATMOS/0.1';
+        $userAgent = 'LAMBDA/0.1';
         if (defined('USER_AGENT') && (string) USER_AGENT !== '') {
             $userAgent = (string) USER_AGENT;
         } elseif (defined('MET_USER_AGENT') && (string) MET_USER_AGENT !== '') {

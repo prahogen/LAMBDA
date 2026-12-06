@@ -1,6 +1,6 @@
-# ATMOS
+# LAMBDA
 
-ATMOS je webová aplikace pro přehled počasí z více meteorologických zdrojů. Tato složka obsahuje **milníky M1–M2**: funkční front controller, router, PDO připojení, tmavé responzivní rozhraní, kompletní databázové schéma a serverové API pro předpověď a geocoding z Open-Meteo (včetně cache). Stránky zatím zobrazují pouze placeholdery – napojení UI na data přijde v M3.
+LAMBDA je webová aplikace pro přehled počasí z více meteorologických zdrojů. Tato složka obsahuje **milníky M1–M2**: funkční front controller, router, PDO připojení, tmavé responzivní rozhraní, kompletní databázové schéma a serverové API pro předpověď a geocoding z Open-Meteo (včetně cache). Stránky zatím zobrazují pouze placeholdery – napojení UI na data přijde v M3.
 
 ## Požadavky
 
@@ -11,9 +11,9 @@ ATMOS je webová aplikace pro přehled počasí z více meteorologických zdroj�
 
 ## Instalace
 
-1. Nahrajte obsah složky `ATMOS` na hosting (např. do adresáře `atmos/` nebo do kořene domény). Soubory `PLAN.md` a `PROMPT.md` nejsou součástí aplikace.
+1. Nahrajte obsah složky `LAMBDA` na hosting (např. do adresáře `lambda/` nebo do kořene domény). Soubory `PLAN.md` a `PROMPT.md` nejsou součástí aplikace.
 2. Zkopírujte `config.example.php` na `config.php` (`cp config.example.php config.php`).
-3. V `config.php` upravte `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_URL`, `APP_TIMEZONE`, `USER_AGENT` a `CACHE_DIR`. Soubor `config.php` je v `.gitignore` – nikdy do něj nedávejte hodnoty z repozitáře ani ho nepublikujte. `USER_AGENT` musí obsahovat název aplikace a kontakt (např. `ATMOS/0.1 (https://example.com/atmos; kontakt@example.com)`).
+3. V `config.php` upravte `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_URL`, `APP_TIMEZONE`, `USER_AGENT` a `CACHE_DIR`. Soubor `config.php` je v `.gitignore` – nikdy do něj nedávejte hodnoty z repozitáře ani ho nepublikujte. `USER_AGENT` musí obsahovat název aplikace a kontakt (např. `LAMBDA/0.1 (https://example.com/lambda; kontakt@example.com)`).
 4. V phpMyAdmin vytvořte databázi se stejným názvem jako `DB_NAME` (kolace `utf8mb4_unicode_ci`) a importujte `sql/schema.sql`.
 5. Nastavte práva: soubory `0644`, složky `0755`, `config.php` ideálně `0600`. Vlastník musí být uživatel hostingu, aby PHP mohl soubor číst. Složka `runtime/cache/` musí být zapisovatelná – použije se, když DB není dostupná.
 6. Ověřte, že `.htaccess` funguje: otevřete `https://vase-domena/`, měli byste vidět prázdný dashboard bez chyb. Neznámá adresa zobrazí stránku 404.
@@ -21,7 +21,7 @@ ATMOS je webová aplikace pro přehled počasí z více meteorologických zdroj�
 
 ## Lokální vývoj
 
-Vestavěný PHP server nepotřebuje Apache ani `mod_rewrite`. V kořeni projektu (`ATMOS`) spusťte:
+Vestavěný PHP server nepotřebuje Apache ani `mod_rewrite`. V kořeni projektu (`LAMBDA`) spusťte:
 
 ```bash
 php -S localhost:8000 dev/router.php
@@ -29,7 +29,7 @@ php -S localhost:8000 dev/router.php
 
 Router `dev/router.php` servíruje statické soubory z `public/` a vše ostatní předá do `index.php`. Na produkci se nepoužívá (obstará jej `.htaccess`) a je tam i zablokovaný.
 
-Konfiguraci nastavte v `ATMOS/config.php` (zkopírujte z `config.example.php` a upravte DB údaje i `USER_AGENT`). Bez funkční DB aplikace nespadne – cache se automaticky přesune do `runtime/cache/`, který je v `.gitignore` (kromě `.gitkeep`).
+Konfiguraci nastavte v `LAMBDA/config.php` (zkopírujte z `config.example.php` a upravte DB údaje i `USER_AGENT`). Bez funkční DB aplikace nespadne – cache se automaticky přesune do `runtime/cache/`, který je v `.gitignore` (kromě `.gitkeep`).
 
 API endpoints (lze zkusit i přes `curl`):
 
@@ -41,7 +41,7 @@ Předpověď se cacheuje 10 minut, geocoding 24 hodin. Při chybě API vrátí e
 ## Struktura
 
 ```
-ATMOS/
+LAMBDA/
 ├─ index.php              # front controller, registrace rout (i API), vykreslení view
 ├─ config.example.php     # vzor konfigurace (bez reálných údajů)
 ├─ config.php             # lokální konfigurace (gitignore, nevytváří se v repo)

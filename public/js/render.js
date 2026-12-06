@@ -1,5 +1,5 @@
 /**
- * ATMOS – vykreslení dat z /api/forecast do DOM (M3).
+ * LAMBDA – vykreslení dat z /api/forecast do DOM (M3).
  *
  * Veškeré hodnoty z API se vkládají přes textContent / setAttribute.
  * Nikdy nepoužíváme innerHTML s daty, aby nešlo podstrčit HTML nebo skript.

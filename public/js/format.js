@@ -1,5 +1,5 @@
 /**
- * ATMOS – formátování čísel, časů a českých názvů (M3).
+ * LAMBDA – formátování čísel, časů a českých názvů (M3).
  *
  * Časy z Open-Meteo jsou lokální pro danou lokalitu a nemají timezone offset
  * (např. 2026-12-06T14:30). Proto je parsujeme jako řetězec a nepřevádíme

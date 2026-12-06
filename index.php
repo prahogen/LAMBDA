@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – front controller.
+ * LAMBDA – front controller.
  * Načte konfiguraci, zaregistruje routy a vykreslí view.
  */
 declare(strict_types=1);
@@ -24,7 +24,7 @@ $router->get('/', static function (array $params): void {
         'configLoaded' => APP_CONFIG_LOADED,
         'location' => null,
         'isLocation' => false,
-    ], 'ATMOS – Přehled počasí');
+    ], 'LAMBDA – Přehled počasí');
 });
 
 // Stránka konkrétní lokality (M3) – stejné view jako dashboard, jen s předvyplněnými daty.
@@ -56,7 +56,7 @@ $router->get('/location', static function (array $params): void {
             'admin1' => $admin1,
         ],
         'isLocation' => true,
-    ], 'ATMOS – ' . $name);
+    ], 'LAMBDA – ' . $name);
 });
 
 // API proxy (M2) – data z Open-Meteo jdou vždy přes server, cache je v api/*.php.
@@ -84,7 +84,7 @@ foreach ($placeholderPages as $path => $label) {
         render_view('404', [
             'message' => 'Stránka „' . $label . '“ je připravená k implementaci v pozdějším milníku.',
             'placeholder' => true,
-        ], 'ATMOS – ' . $label);
+        ], 'LAMBDA – ' . $label);
     });
 }
 
@@ -96,7 +96,7 @@ try {
     );
 } catch (Throwable $exception) {
     // Chyby pouze do logu, ne do výstupu – uživatel nesmí vidět bílou stránku.
-    error_log('ATMOS: ' . $exception->getMessage());
+    error_log('LAMBDA: ' . $exception->getMessage());
     http_response_code(500);
-    render_view('404', ['message' => 'Došlo k chybě. Zkuste to prosím později.'], 'ATMOS – Chyba');
+    render_view('404', ['message' => 'Došlo k chybě. Zkuste to prosím později.'], 'LAMBDA – Chyba');
 }

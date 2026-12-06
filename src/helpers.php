@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – obecné pomocné funkce.
+ * LAMBDA – obecné pomocné funkce.
  */
 declare(strict_types=1);
 
@@ -184,7 +184,7 @@ function clean_text_param(mixed $value, int $maxLength = 100): string
  * Vyrendruje view uvnitř layoutu. Data jsou uvnitř view dostupná jako proměnné.
  * Výstup view je HTML od důvěryhodného kódu; všechny hodnoty se v view escapují přes e().
  */
-function render_view(string $name, array $data = [], string $title = 'ATMOS'): void
+function render_view(string $name, array $data = [], string $title = 'LAMBDA'): void
 {
     if (preg_match('/^[a-z0-9_-]+$/', $name) !== 1) {
         throw new InvalidArgumentException('Neplatný název view.');

@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – stránka 404 a zároveň informační placeholder pro ještě neimplementované routy.
+ * LAMBDA – stránka 404 a zároveň informační placeholder pro ještě neimplementované routy.
  */
 declare(strict_types=1);
 

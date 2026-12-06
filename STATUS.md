@@ -13,7 +13,7 @@ Aktualizováno: 1. 12. 2026
 | M5 – mapy + výstrahy | čeká |
 | M6 – porovnání + doladění | čeká |
 
-Repo: https://github.com/prahogen/ATMOS (privátní, branch `main`)
+Repo: https://github.com/prahogen/LAMBDA (privátní, branch `main`)
 
 ## Co už funguje
 
@@ -28,7 +28,7 @@ Repo: https://github.com/prahogen/ATMOS (privátní, branch `main`)
 PHP 8.3 (winget) s curl/mbstring/openssl/pdo_mysql:
 
 ```powershell
-cd "C:\Users\lodin\Documents\Default Project\ATMOS"
+cd "C:\Users\lodin\Documents\Default Project\LAMBDA"
 & "C:\Users\lodin\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\php.exe" -S 127.0.0.1:8000 dev/router.php
 ```
 
@@ -38,7 +38,7 @@ cd "C:\Users\lodin\Documents\Default Project\ATMOS"
 
 1. **Hostify:** chybí přístupy (FTP/SSH, phpMyAdmin) a údaje do `config.php` → bez toho nejde nasadit P0 bod „běží na produkci“.
 2. **MySQL lokálně není** – testuje se se souborovou cache. Před nasazením importovat `sql/schema.sql`.
-3. `ATMOS/` je samostatný git repo uvnitř `Default Project` (Protodex). Doporučeno přidat `/ATMOS/` do `.gitignore` rodičovského repa, aby se necommitl jako submodul.
+3. `LAMBDA/` je samostatný git repo uvnitř `Default Project` (Protodex). Doporučeno přidat `/LAMBDA/` do `.gitignore` rodičovského repa, aby se necommitl jako submodul.
 4. Diakritika v konzoli PowerShellu se zobrazuje rozbitě („Cesko“) – jde o kódování terminálu, v prohlížeči je UTF-8 správně.
 
 ## Zadání M3 (až se bude pokračovat)

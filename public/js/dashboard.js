@@ -1,5 +1,5 @@
 /**
- * ATMOS – orchestrace dashboardu (M3).
+ * LAMBDA – orchestrace dashboardu (M3).
  *
  * Načte lokalitu ze serveru nebo z localStorage, zavolá /api/forecast,
  * vykreslí data a propojí vyhledávač s navigací na /location.
@@ -9,8 +9,8 @@ import { appUrl, fetchForecast, isAbortError } from './api.js';
 import { initSearch } from './search.js';
 import { renderForecast, setWeatherState } from './render.js';
 
-const LAST_LOCATION_KEY = 'atmos:last';
-const FAVORITES_KEY = 'atmos:favorites';
+const LAST_LOCATION_KEY = 'lambda:last';
+const FAVORITES_KEY = 'lambda:favorites';
 
 const DEFAULT_SUBTITLE = 'Aktuální podmínky a předpověď na 7 dní.';
 
@@ -65,7 +65,8 @@ export function normalizeLocation(value) {
 }
 
 export function getLastLocation() {
-    return normalizeLocation(readJson(LAST_LOCATION_KEY));
+    // Po přejmenování z ATMOS zůstává starý klíč, ať uživatel nepřijde o uloženou lokalitu.
+    return normalizeLocation(readJson(LAST_LOCATION_KEY) ?? readJson('atmos:last'));
 }
 
 export function saveLastLocation(location) {
@@ -144,7 +145,7 @@ function updateHeader(location) {
         subtitle.textContent = subtitleFor(location);
     }
 
-    document.title = `${location.name} – ATMOS`;
+    document.title = `${location.name} – LAMBDA`;
 }
 
 function coordinateText(value) {

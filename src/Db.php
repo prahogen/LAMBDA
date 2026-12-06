@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – PDO singleton.
+ * LAMBDA – PDO singleton.
  * Připojení se otevírá až při prvním použití (v M1 ještě žádné dotazy neprobíhají).
  */
 declare(strict_types=1);
@@ -36,7 +36,7 @@ final class Db
             ]);
         } catch (PDOException $exception) {
             // Detaily připojení nevyzrazujeme uživateli, pouze do logu.
-            error_log('ATMOS – připojení k DB selhalo: ' . $exception->getMessage());
+            error_log('LAMBDA – připojení k DB selhalo: ' . $exception->getMessage());
 
             throw new RuntimeException('Databázi se nepodařilo připojit.', 0, $exception);
         }

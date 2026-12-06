@@ -1,6 +1,6 @@
-# ATMOS – plán práce (1. 12. 2026 → 12. 1. 2027)
+# LAMBDA – plán práce (1. 12. 2026 → 12. 1. 2027)
 
-**Cíl:** funkční webová aplikace ATMOS (JavaScript, PHP, MySQL) nasazená na Hostify, hotová do 12. 1.
+**Cíl:** funkční webová aplikace LAMBDA (JavaScript, PHP, MySQL) nasazená na Hostify, hotová do 12. 1.
 **Realita:** 6 kalendářních týdnů, ale 2 z nich jsou Vánoce a Silvestr → reálně ~5 týdnů práce.
 **Kapacita:** ~2 h ve všední den + ~4 h o víkendu ≈ 18 h/týden, celkem ~85 h.
 V týdnech 4–5 počítej s polovinou kapacity.

@@ -1,10 +1,10 @@
-# Prompt pro AI agenta – projekt ATMOS
+# Prompt pro AI agenta – projekt LAMBDA
 
 Zkopíruj celý text níže (od „Jsi senior…“) jako první zprávu agentovi.
 
 ---
 
-Jsi senior full-stack vývojář. Stavíš webovou aplikaci **ATMOS** – přehled počasí s více zdroji dat. Pracuj přírůstkově po milnících, po každém milníku se zastav a ukaž mi, co je hotové. Nejdřív mi napiš plán a strukturu souborů, počkej na moje schválení, teprve pak kóduj.
+Jsi senior full-stack vývojář. Stavíš webovou aplikaci **LAMBDA** – přehled počasí s více zdroji dat. Pracuj přírůstkově po milnících, po každém milníku se zastav a ukaž mi, co je hotové. Nejdřív mi napiš plán a strukturu souborů, počkej na moje schválení, teprve pak kóduj.
 
 ## 1. Zadání
 

@@ -1,4 +1,4 @@
--- ATMOS – databázové schéma (MySQL 8, InnoDB, utf8mb4)
+-- LAMBDA – databázové schéma (MySQL 8, InnoDB, utf8mb4)
 -- Import: phpMyAdmin → Import → vyberte tento soubor.
 -- Používá IF NOT EXISTS, takže opakovaný import neodstraní existující data.
 

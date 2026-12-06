@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – společná HTML kostra (tmavé téma, mobilní spodní navigace).
+ * LAMBDA – společná HTML kostra (tmavé téma, mobilní spodní navigace).
  *
  * @var string $pageTitle
  * @var string $content Hotové HTML z view – obsah už je escapovaný na úrovni jednotlivých hodnot.
@@ -16,7 +16,7 @@ $pageId = $pageId ?? '';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="ATMOS – přehled počasí z více zdrojů">
+    <meta name="description" content="LAMBDA – přehled počasí z více zdrojů">
     <title><?= e($pageTitle) ?></title>
     <?php if (defined('APP_URL')): ?>
         <link rel="canonical" href="<?= e(rtrim(APP_URL, '/') . '/') ?>">
@@ -29,12 +29,9 @@ $pageId = $pageId ?? '';
 
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="<?= e(url('/')) ?>" aria-label="ATMOS – zpět na přehled">
-            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
-                <path d="M17 12h9M17 16h7M4 22h18a4 4 0 1 1-3.8 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span>ATMOS</span>
+        <a class="brand" href="<?= e(url('/')) ?>" aria-label="LAMBDA – zpět na přehled">
+            <span class="brand-mark brand-mark--text" aria-hidden="true">λ</span>
+            <span>LAMBDA</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Hlavní navigace">
@@ -55,7 +52,7 @@ $pageId = $pageId ?? '';
 
 <footer class="site-footer">
     <div class="container">
-        <p>ATMOS · přehled počasí z více meteorologických zdrojů</p>
+        <p>LAMBDA · přehled počasí z více meteorologických zdrojů</p>
         <p>Data Open-Meteo · serverová cache 10 minut · časy v pásmu lokality</p>
     </div>
 </footer>

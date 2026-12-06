@@ -1,4 +1,4 @@
-# ATMOS – konfigurace Apache pro shared hosting (Hostify)
+# LAMBDA – konfigurace Apache pro shared hosting (Hostify)
 AddDefaultCharset UTF-8
 DirectoryIndex index.php
 

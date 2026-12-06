@@ -1,5 +1,5 @@
 /**
- * ATMOS – vyhledávač lokalit s našeptávačem (M3).
+ * LAMBDA – vyhledávač lokalit s našeptávačem (M3).
  *
  * Debounce 300 ms, minimum 2 znaky, volání /api/geocode. Combobox ovládá
  * ArrowUp/Down, Enter a Esc; stav drží aria-expanded a aria-activedescendant.

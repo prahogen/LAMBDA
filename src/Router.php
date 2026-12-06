@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – minimální router pro GET požadavky.
+ * LAMBDA – minimální router pro GET požadavky.
  * Parametry z query stringu předává handleru jako pole.
  */
 declare(strict_types=1);
@@ -29,7 +29,7 @@ final class Router
         $path = (string) (parse_url($requestUri, PHP_URL_PATH) ?? '/');
         $path = $this->normalizePath($path);
 
-        // Aplikace může být na hostingu v podadresáři (např. /atmos).
+        // Aplikace může být na hostingu v podadresáři (např. /lambda).
         $base = $this->normalizePath($basePath);
         if ($base !== '/' && $base !== '') {
             if ($path === $base) {
@@ -80,6 +80,6 @@ final class Router
     private function notFound(string $message, int $status): void
     {
         http_response_code($status);
-        render_view('404', ['message' => $message], 'ATMOS – Stránka nenalezena');
+        render_view('404', ['message' => $message], 'LAMBDA – Stránka nenalezena');
     }
 }

@@ -1,5 +1,5 @@
 /**
- * ATMOS – tenký fetch wrapper pro serverové API (M3).
+ * LAMBDA – tenký fetch wrapper pro serverové API (M3).
  *
  * Všechna volání jdou na vlastní PHP proxy, nikdy přímo na externí API.
  * Jednotný chybový formát: ApiError s kódem a HTTP statusem.
@@ -24,7 +24,7 @@ export function isAbortError(error) {
 
 /**
  * Vytvoří URL v rámci aplikace. Respektuje případné umístění v podadresáři
- * (na hostingu např. /atmos) přes data-base z layoutu.
+ * (na hostingu např. /lambda) přes data-base z layoutu.
  */
 export function appUrl(path) {
     const base = String(document.body?.dataset.base ?? '/').replace(/\/+$/, '');

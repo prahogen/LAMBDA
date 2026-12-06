@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – dashboard a stránka lokality (M3).
+ * LAMBDA – dashboard a stránka lokality (M3).
  *
  * Server vykreslí kostru s výchozí lokalitou, data dotahuje public/js/dashboard.js
  * z /api/forecast. Veškeré hodnoty z API se do DOM vkládají přes textContent.
