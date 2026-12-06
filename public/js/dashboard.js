@@ -6,6 +6,7 @@
  */
 
 import { appUrl, fetchForecast, isAbortError } from './api.js';
+import { setMascot } from './mascot.js';
 import { initSearch } from './search.js';
 import { renderForecast, setWeatherState } from './render.js';
 
@@ -148,6 +149,13 @@ function updateHeader(location) {
     document.title = `${location.name} – LAMBDA`;
 }
 
+function updateMascot(root, pose) {
+    const mascot = root.querySelector('[data-mascot]');
+    if (mascot) {
+        setMascot(mascot, pose);
+    }
+}
+
 function coordinateText(value) {
     return String(Number(value.toFixed(4)));
 }
@@ -212,6 +220,7 @@ export function initDashboard(root) {
         const currentController = new AbortController();
         controller = currentController;
         setWeatherState(root, 'loading');
+        updateMascot(root, 'mraky');
 
         fetchForecast(forecastLocation, { signal: currentController.signal })
             .then((forecast) => {
@@ -241,6 +250,7 @@ export function initDashboard(root) {
                 setWeatherState(root, 'error', {
                     message: error?.message || 'Zkuste to prosím znovu.',
                 });
+                updateMascot(root, 'bourka');
             })
             .finally(() => {
                 if (controller === currentController) {

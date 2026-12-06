@@ -119,6 +119,17 @@ $pageId = 'dashboard';
         <h2>Předpověď se nepodařilo načíst</h2>
         <p data-error-message>Zkuste to prosím znovu.</p>
         <button class="button" type="button" data-retry>Zkusit znovu</button>
+        <figure class="mascot">
+            <img
+                class="mascot-img"
+                src="<?= e(url('public/img/mascot/bourka.png')) ?>"
+                alt="Patch, maskot LAMBDA – bouřka"
+                width="112"
+                height="112"
+                decoding="async"
+                data-pose="bourka"
+            >
+        </figure>
     </section>
 
     <div class="dashboard-grid" data-weather-grid aria-busy="true">
@@ -173,6 +184,19 @@ $pageId = 'dashboard';
                     <dd data-metric="sunset">—</dd>
                 </div>
             </dl>
+
+            <figure class="mascot">
+                <img
+                    class="mascot-img"
+                    src="<?= e(url('public/img/mascot/mraky.png')) ?>"
+                    alt="Patch, maskot LAMBDA – mraky"
+                    width="112"
+                    height="112"
+                    decoding="async"
+                    data-mascot
+                    data-pose="mraky"
+                >
+            </figure>
         </section>
 
         <section class="card card--hourly" aria-labelledby="hourly-title">

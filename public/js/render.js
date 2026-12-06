@@ -6,6 +6,7 @@
  */
 
 import { createWeatherIcon, weatherLabel } from './icons.js';
+import { mascotFor, setMascot } from './mascot.js';
 import {
     datePart,
     formatDateFull,
@@ -105,6 +106,11 @@ function renderCurrent(root, current, daily, fetchedAt) {
     const iconTarget = root.querySelector('[data-current-icon]');
     if (iconTarget) {
         iconTarget.replaceChildren(createWeatherIcon(current.weather_code, { isDay }));
+    }
+
+    const mascot = root.querySelector('[data-mascot]');
+    if (mascot) {
+        setMascot(mascot, mascotFor(current.weather_code, isDay));
     }
 
     setText(root, '[data-current-temp]', formatTemperature(current.temperature));

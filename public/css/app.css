@@ -519,6 +519,26 @@ main.container {
     font-variant-numeric: tabular-nums;
 }
 
+/* Maskot Patch – dekorativní průvodce, místo je rezervované pevnou velikostí. */
+.mascot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .75rem;
+}
+
+.mascot-img {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    animation: lambda-mascot-float 3s ease-in-out infinite;
+}
+
+@keyframes lambda-mascot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
 /* Pás hodinové předpovědi a denní mřížka */
 .hourly-strip {
     display: flex;
@@ -829,6 +849,11 @@ main.container {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .mascot-img {
+        width: 96px;
+        height: 96px;
+    }
+
     .current-icon {
         width: 80px;
         height: 80px;
@@ -866,6 +891,11 @@ main.container {
     .daily-grid {
         gap: 1rem;
     }
+
+    .mascot-img {
+        width: 112px;
+        height: 112px;
+    }
 }
 
 /* Respektuj nastavení systému – žádné zbytečné animace. */
@@ -877,5 +907,9 @@ main.container {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .mascot-img {
+        animation: none;
     }
 }
