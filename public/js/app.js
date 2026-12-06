@@ -1,12 +1,24 @@
 /**
- * ATMOS – prázdný inicializační modul (M1).
+ * ATMOS – inicializace podle data-page na <body> (M3).
  *
- * TODO M2: napojit geocoding a forecast proxy (dotazy pouze na server, ne odtud).
- * TODO M3: vyhledávač s debouncem, vykreslení karet aktuálního počasí a předpovědi.
- * TODO M4: grafy (Chart.js) a historie.
- * TODO M5: mapy (Leaflet, RainViewer) a výstrahy.
- * TODO M6: porovnání zdrojů, doladění přístupnosti a výkonu.
- *
- * Zatím žádná logika – kostra se musí načíst a zobrazit bez chyb.
+ * Layout načítá tento modul v <head>, moduly se spouští až po parsování DOM.
  */
-export {};
+
+import { initDashboard } from './dashboard.js';
+
+function init() {
+    const page = document.body?.dataset.page ?? '';
+
+    if (page === 'dashboard') {
+        const root = document.querySelector('[data-dashboard]');
+        if (root) {
+            initDashboard(root);
+        }
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+    init();
+}

@@ -136,6 +136,51 @@ function query_param(string $name): ?string
 }
 
 /**
+ * Zvaliduje souřadnici z URL parametru. Vrací null pro nečíselnou hodnotu
+ * nebo hodnotu mimo povolený rozsah.
+ */
+function parse_coordinate(mixed $value, float $min, float $max): ?float
+{
+    if (!is_string($value) && !is_int($value) && !is_float($value)) {
+        return null;
+    }
+
+    $text = trim((string) $value);
+    if ($text === '' || !is_numeric($text)) {
+        return null;
+    }
+
+    $number = (float) $text;
+    if (!is_finite($number) || $number < $min || $number > $max) {
+        return null;
+    }
+
+    return $number;
+}
+
+/**
+ * Vyčistí uživatelský text z URL: odstraní řídicí znaky, sjednotí mezery
+ * a zkrátí na maximální délku. Výstup se vždy escapuje až při výpisu.
+ */
+function clean_text_param(mixed $value, int $maxLength = 100): string
+{
+    if (!is_string($value) && !is_int($value) && !is_float($value)) {
+        return '';
+    }
+
+    $text = (string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', (string) $value);
+    $text = trim((string) preg_replace('/\s+/', ' ', $text));
+
+    if ($maxLength > 0) {
+        $text = function_exists('mb_substr')
+            ? mb_substr($text, 0, $maxLength, 'UTF-8')
+            : substr($text, 0, $maxLength);
+    }
+
+    return trim($text);
+}
+
+/**
  * Vyrendruje view uvnitř layoutu. Data jsou uvnitř view dostupná jako proměnné.
  * Výstup view je HTML od důvěryhodného kódu; všechny hodnoty se v view escapují přes e().
  */

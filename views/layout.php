@@ -4,8 +4,11 @@
  *
  * @var string $pageTitle
  * @var string $content Hotové HTML z view – obsah už je escapovaný na úrovni jednotlivých hodnot.
+ * @var string|null $pageId Identifikátor stránky pro inicializaci JS (data-page).
  */
 declare(strict_types=1);
+
+$pageId = $pageId ?? '';
 ?>
 <!doctype html>
 <html lang="cs">
@@ -21,7 +24,7 @@ declare(strict_types=1);
     <link rel="stylesheet" href="<?= e(url('public/css/app.css')) ?>">
     <script type="module" src="<?= e(url('public/js/app.js')) ?>"></script>
 </head>
-<body>
+<body data-page="<?= e($pageId) ?>" data-base="<?= e(url('/')) ?>">
 <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
 <header class="site-header">
@@ -53,7 +56,7 @@ declare(strict_types=1);
 <footer class="site-footer">
     <div class="container">
         <p>ATMOS · přehled počasí z více meteorologických zdrojů</p>
-        <p>Kostra aplikace (M1) · data a funkce se doplňují v dalších milnících</p>
+        <p>Data Open-Meteo · serverová cache 10 minut · časy v pásmu lokality</p>
     </div>
 </footer>
 

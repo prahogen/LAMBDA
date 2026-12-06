@@ -1,6 +1,6 @@
 <?php
 /**
- * ATMOS – front controller (milník M1).
+ * ATMOS – front controller.
  * Načte konfiguraci, zaregistruje routy a vykreslí view.
  */
 declare(strict_types=1);
@@ -22,7 +22,41 @@ $router->get('/', static function (array $params): void {
     render_view('dashboard', [
         'params' => $params,
         'configLoaded' => APP_CONFIG_LOADED,
+        'location' => null,
+        'isLocation' => false,
     ], 'ATMOS – Přehled počasí');
+});
+
+// Stránka konkrétní lokality (M3) – stejné view jako dashboard, jen s předvyplněnými daty.
+$router->get('/location', static function (array $params): void {
+    $lat = parse_coordinate($params['lat'] ?? null, -90.0, 90.0);
+    $lon = parse_coordinate($params['lon'] ?? null, -180.0, 180.0);
+
+    if ($lat === null || $lon === null) {
+        header('Location: ' . url('/'), true, 302);
+        exit;
+    }
+
+    $name = clean_text_param($params['name'] ?? null, 100);
+    $country = clean_text_param($params['country'] ?? null, 100);
+    $admin1 = clean_text_param($params['admin1'] ?? null, 100);
+
+    if ($name === '') {
+        $name = 'Vybraná lokalita';
+    }
+
+    render_view('dashboard', [
+        'params' => $params,
+        'configLoaded' => APP_CONFIG_LOADED,
+        'location' => [
+            'lat' => $lat,
+            'lon' => $lon,
+            'name' => $name,
+            'country' => $country,
+            'admin1' => $admin1,
+        ],
+        'isLocation' => true,
+    ], 'ATMOS – ' . $name);
 });
 
 // API proxy (M2) – data z Open-Meteo jdou vždy přes server, cache je v api/*.php.
@@ -38,9 +72,8 @@ foreach (['/api/geocode', '/api/geocode.php'] as $apiPath) {
 }
 
 // Routy budoucích stránek jsou zaregistrované už teď, aby navigace nevedla na chybu.
-// Obsah se doplní v milnících M2–M6, zatím jde o informační placeholder.
+// Obsah se doplní v milnících M4–M6, zatím jde o informační placeholder.
 $placeholderPages = [
-    '/location' => 'Lokalita',
     '/compare' => 'Porovnání',
     '/map' => 'Mapy',
     '/history' => 'Historie',

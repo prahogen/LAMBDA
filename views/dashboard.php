@@ -1,85 +1,219 @@
 <?php
 /**
- * ATMOS – prázdný dashboard (pouze markup a placeholdery, žádná data).
+ * ATMOS – dashboard a stránka lokality (M3).
+ *
+ * Server vykreslí kostru s výchozí lokalitou, data dotahuje public/js/dashboard.js
+ * z /api/forecast. Veškeré hodnoty z API se do DOM vkládají přes textContent.
  */
 declare(strict_types=1);
 
 $configLoaded = $configLoaded ?? false;
-$metricLabels = ['Pocitová teplota', 'Vlhkost', 'Vítr', 'Srážky', 'Tlak', 'Východ slunce', 'Západ slunce'];
+$isLocation = $isLocation ?? false;
+
+$defaultLocation = [
+    'lat' => 50.088,
+    'lon' => 14.421,
+    'name' => 'Praha',
+    'country' => 'Česko',
+    'admin1' => '',
+];
+
+$location = isset($location) && is_array($location)
+    ? array_merge($defaultLocation, $location)
+    : $defaultLocation;
+
+$latitude = (float) $location['lat'];
+$longitude = (float) $location['lon'];
+$locationName = trim((string) ($location['name'] ?? ''));
+if ($locationName === '') {
+    $locationName = 'Vybraná lokalita';
+}
+$country = trim((string) ($location['country'] ?? ''));
+$admin1 = trim((string) ($location['admin1'] ?? ''));
+
+$metaParts = [];
+if ($country !== '') {
+    $metaParts[] = $country;
+}
+if ($admin1 !== '') {
+    $metaParts[] = $admin1;
+}
+$locationMeta = $metaParts !== []
+    ? implode(' · ', $metaParts)
+    : 'Aktuální podmínky a předpověď na 7 dní.';
+
+// Layout podle této hodnoty inicializuje JS.
+$pageId = 'dashboard';
 ?>
 <section class="page-head" aria-labelledby="page-title">
-    <h1 id="page-title">Přehled počasí</h1>
-    <p class="subtitle">Vyberte lokalitu a uvidíte aktuální stav i předpověď.</p>
+    <p class="eyebrow"><?= e($isLocation ? 'Vybraná lokalita' : 'Aktuální počasí') ?></p>
+    <h1 id="page-title" data-location-title><?= e($locationName) ?></h1>
+    <p class="subtitle" data-location-subtitle><?= e($locationMeta) ?></p>
 </section>
 
 <?php if (!$configLoaded): ?>
     <p class="notice" role="status">Chybí <code>config.php</code>. Zkopírujte <code>config.example.php</code> a vyplňte údaje o databázi.</p>
 <?php endif; ?>
 
-<section class="search-section" aria-label="Vyhledávání lokality">
-    <form class="search" action="<?= e(url('/')) ?>" method="get">
+<section class="search-section" aria-labelledby="search-title">
+    <h2 class="sr-only" id="search-title">Vyhledání lokality</h2>
+    <form
+        class="search"
+        role="search"
+        action="<?= e(url('/')) ?>"
+        method="get"
+        data-search-form
+    >
         <label class="sr-only" for="location-search">Název lokality</label>
-        <input id="location-search" name="q" type="search" placeholder="Hledat město…" autocomplete="off" aria-describedby="search-hint">
-        <button type="button" disabled>Vyhledat</button>
+        <input
+            id="location-search"
+            name="q"
+            type="search"
+            placeholder="Hledat město…"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="search-results"
+            aria-haspopup="listbox"
+            aria-describedby="search-hint"
+            data-search-input
+        >
+        <button type="submit" data-search-button>Hledat</button>
+        <ul
+            class="search-results"
+            id="search-results"
+            role="listbox"
+            aria-label="Nalezené lokality"
+            hidden
+            data-search-results
+        ></ul>
     </form>
-    <p class="hint" id="search-hint">Vyhledávání s našeptávačem se doplní v milníku M2.</p>
+    <p class="hint" id="search-hint">Napište alespoň 2 znaky. V našeptávači se pohybujte šipkami a vyberte Enterem.</p>
+    <p class="search-status" role="status" aria-live="polite" data-search-status></p>
 </section>
 
-<div class="dashboard-grid">
-    <section class="card card--current" aria-labelledby="current-title" aria-busy="true">
-        <h2 id="current-title">Aktuální počasí</h2>
-        <p class="sr-only">Hodnoty počasí se doplní v milníku M2 a M3.</p>
-        <div class="current-main">
-            <span class="skeleton skeleton--icon" aria-hidden="true"></span>
-            <div>
-                <p class="temperature placeholder">— °C</p>
-                <p class="muted">Stav počasí a ikona</p>
-            </div>
-        </div>
-        <dl class="metric-list">
-            <?php foreach ($metricLabels as $label): ?>
-                <div class="metric">
-                    <dt><?= e($label) ?></dt>
-                    <dd class="placeholder">—</dd>
+<noscript>
+    <p class="notice">Pro zobrazení aktuálního počasí a předpovědi zapněte JavaScript.</p>
+</noscript>
+
+<div
+    class="dashboard"
+    data-dashboard
+    data-mode="<?= e($isLocation ? 'location' : 'home') ?>"
+    data-lat="<?= e(number_format($latitude, 6, '.', '')) ?>"
+    data-lon="<?= e(number_format($longitude, 6, '.', '')) ?>"
+    data-name="<?= e($locationName) ?>"
+    data-country="<?= e($country) ?>"
+    data-admin1="<?= e($admin1) ?>"
+    data-default-lat="50.088"
+    data-default-lon="14.421"
+    data-default-name="Praha"
+    data-state="loading"
+>
+    <p class="weather-status" role="status" aria-live="polite" data-weather-status>Načítám předpověď…</p>
+
+    <section class="card error-card weather-error" data-error hidden>
+        <p class="eyebrow">Chyba</p>
+        <h2>Předpověď se nepodařilo načíst</h2>
+        <p data-error-message>Zkuste to prosím znovu.</p>
+        <button class="button" type="button" data-retry>Zkusit znovu</button>
+    </section>
+
+    <div class="dashboard-grid" data-weather-grid aria-busy="true">
+        <section class="card card--current" aria-labelledby="current-title" data-current>
+            <div class="card-head">
+                <h2 id="current-title">Aktuální počasí</h2>
+                <div class="card-badges">
+                    <span class="day-badge" data-day-badge>—</span>
+                    <span class="cache-badge" data-cache-badge hidden>Z cache</span>
                 </div>
-            <?php endforeach; ?>
-        </dl>
-    </section>
+            </div>
 
-    <section class="card card--hourly" aria-labelledby="hourly-title" aria-busy="true">
-        <h2 id="hourly-title">Hodinová předpověď</h2>
-        <p class="sr-only">Pás hodinové předpovědi se doplní v milníku M3.</p>
-        <div class="hourly-strip">
-            <?php for ($i = 0; $i < 8; $i++): ?>
-                <article class="hour-skeleton">
-                    <p class="muted placeholder">—</p>
-                    <span class="skeleton skeleton--icon-small" aria-hidden="true"></span>
-                    <p class="placeholder">— °C</p>
-                    <span class="skeleton skeleton--line skeleton--short" aria-hidden="true"></span>
-                </article>
-            <?php endfor; ?>
-        </div>
-    </section>
+            <div class="current-main">
+                <div class="current-icon" data-current-icon aria-hidden="true">
+                    <span class="skeleton skeleton--icon"></span>
+                </div>
+                <div class="current-reading">
+                    <p class="temperature"><span data-current-temp>—</span><span class="temperature-unit">°C</span></p>
+                    <p class="current-desc" data-current-desc>Načítám…</p>
+                </div>
+            </div>
 
-    <section class="card card--daily" aria-labelledby="daily-title" aria-busy="true">
-        <h2 id="daily-title">Denní předpověď</h2>
-        <p class="sr-only">Denní karty se doplní v milníku M3.</p>
-        <div class="daily-grid">
-            <?php for ($i = 0; $i < 7; $i++): ?>
-                <article class="day-skeleton">
-                    <p class="muted placeholder">—</p>
-                    <span class="skeleton skeleton--icon-small" aria-hidden="true"></span>
-                    <p class="placeholder">— °</p>
-                    <span class="skeleton skeleton--line skeleton--short" aria-hidden="true"></span>
-                </article>
-            <?php endfor; ?>
-        </div>
-    </section>
+            <p class="current-meta">
+                <span data-current-feels>Pocitově —</span>
+                <span class="current-dot" aria-hidden="true">·</span>
+                <span data-current-updated>Aktualizováno —</span>
+            </p>
 
-    <section class="card card--chart" aria-labelledby="chart-title" aria-busy="true">
-        <h2 id="chart-title">Graf vývoje počasí</h2>
-        <div class="chart-skeleton" role="img" aria-label="Místo pro graf teploty a srážek. Graf se doplní v milníku M4.">
-            <span>Graf se doplní v milníku M4</span>
-        </div>
-    </section>
+            <dl class="metric-list">
+                <div class="metric">
+                    <dt>Vlhkost</dt>
+                    <dd data-metric="humidity">—</dd>
+                </div>
+                <div class="metric">
+                    <dt>Vítr</dt>
+                    <dd data-metric="wind">—</dd>
+                </div>
+                <div class="metric">
+                    <dt>Srážky</dt>
+                    <dd data-metric="precipitation">—</dd>
+                </div>
+                <div class="metric">
+                    <dt>Tlak</dt>
+                    <dd data-metric="pressure">—</dd>
+                </div>
+                <div class="metric">
+                    <dt>Východ slunce</dt>
+                    <dd data-metric="sunrise">—</dd>
+                </div>
+                <div class="metric">
+                    <dt>Západ slunce</dt>
+                    <dd data-metric="sunset">—</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="card card--hourly" aria-labelledby="hourly-title">
+            <div class="card-head">
+                <h2 id="hourly-title">Hodinová předpověď</h2>
+                <span class="card-note">příštích 24 h</span>
+            </div>
+            <div class="hourly-strip" data-hourly role="list" aria-label="Hodinová předpověď na 24 hodin">
+                <?php for ($i = 0; $i < 8; $i++): ?>
+                    <article class="hour-skeleton" aria-hidden="true">
+                        <p class="muted placeholder">—</p>
+                        <span class="skeleton skeleton--icon-small"></span>
+                        <p class="placeholder">— °C</p>
+                        <span class="skeleton skeleton--line skeleton--short"></span>
+                    </article>
+                <?php endfor; ?>
+            </div>
+        </section>
+
+        <section class="card card--daily" aria-labelledby="daily-title">
+            <div class="card-head">
+                <h2 id="daily-title">Denní předpověď</h2>
+                <span class="card-note">7 dní</span>
+            </div>
+            <div class="daily-grid" data-daily role="list" aria-label="Denní předpověď na 7 dní">
+                <?php for ($i = 0; $i < 7; $i++): ?>
+                    <article class="day-skeleton" aria-hidden="true">
+                        <p class="muted placeholder">—</p>
+                        <span class="skeleton skeleton--icon-small"></span>
+                        <p class="placeholder">— °</p>
+                        <span class="skeleton skeleton--line skeleton--short"></span>
+                    </article>
+                <?php endfor; ?>
+            </div>
+        </section>
+
+        <section class="card card--chart" aria-labelledby="chart-title">
+            <h2 id="chart-title">Graf vývoje počasí</h2>
+            <div class="chart-skeleton" role="img" aria-label="Místo pro graf teploty a srážek. Graf se doplní v milníku M4.">
+                <span>Graf se doplní v milníku M4</span>
+            </div>
+        </section>
+    </div>
 </div>
