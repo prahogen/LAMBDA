@@ -33,7 +33,7 @@ final class MeteoAlarm
 
         $document = new DOMDocument();
         // Bezpečnost: žádné externí entity (XXE ochrana).
-        $document->resolveExternalEntities = false;
+        libxml_disable_entity_loader(false);
         $document->substituteEntities = false;
         $previousErrors = libxml_use_internal_errors(true);
         $loaded = @$document->loadXML($xml, LIBXML_NONET | LIBXML_NOENT);
