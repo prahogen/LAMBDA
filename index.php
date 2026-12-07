@@ -10,6 +10,7 @@ require_once __DIR__ . '/src/helpers.php';
 require_once __DIR__ . '/src/Router.php';
 require_once __DIR__ . '/src/Db.php';
 require_once __DIR__ . '/src/Http.php';
+require_once __DIR__ . '/src/Alerts/Loader.php';
 require_once __DIR__ . '/src/Cache.php';
 require_once __DIR__ . '/src/Weather/OpenMeteo.php';
 
@@ -78,21 +79,56 @@ $router->get('/history', static function (array $params): void {
     ], 'LAMBDA – Historie');
 });
 
-// Routy budoucích stránek jsou zaregistrované už teď, aby navigace nevedla na chybu.
-// Obsah se doplní v milnících M5–M6, zatím jde o informační placeholder.
-$placeholderPages = [
-    '/compare' => 'Porovnání',
-    '/map' => 'Mapy',
-    '/alerts' => 'Výstrahy',
-];
-foreach ($placeholderPages as $path => $label) {
-    $router->get($path, static function (array $params) use ($label): void {
-        render_view('404', [
-            'message' => 'Stránka „' . $label . '“ je připravená k implementaci v pozdějším milníku.',
-            'placeholder' => true,
-        ], 'LAMBDA – ' . $label);
+// API proxy (M5) – výstrahy a radarové dlaždice.
+foreach (['/api/alerts', '/api/alerts.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/alerts.php';
     });
 }
+foreach (['/api/tiles', '/api/tiles.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/tiles.php';
+    });
+}
+
+// Mapy (M5) – Leaflet + RainViewer radar.
+$router->get('/map', static function (array $params): void {
+    render_view('map', [
+        'configLoaded' => APP_CONFIG_LOADED,
+    ], 'LAMBDA – Mapy');
+});
+
+// Výstrahy (M5) – MeteoAlarm, serverově vykreslené aktivní výstrahy.
+// Logiku sdílíme s /api/alerts přes src/Alerts/Loader.php (žádný vnitřní HTTP request).
+$router->get('/alerts', static function (array $params): void {
+    $area = query_param('area');
+    if ($area !== null && mb_strlen($area, 'UTF-8') > 191) {
+        http_response_code(400);
+        render_view('alerts', [
+            'configLoaded' => APP_CONFIG_LOADED,
+            'alerts' => [],
+            'alertError' => 'Parametr area je příliš dlouhý.',
+        ], 'LAMBDA – Výstrahy');
+
+        return;
+    }
+
+    $loaded = lambda_load_alerts($area);
+
+    render_view('alerts', [
+        'configLoaded' => APP_CONFIG_LOADED,
+        'alerts' => $loaded['alerts'],
+        'alertError' => $loaded['error'],
+    ], 'LAMBDA – Výstrahy');
+});
+
+// Placeholder pro zbývající budoucí stránky (M6).
+$router->get('/compare', static function (array $params): void {
+    render_view('404', [
+        'message' => 'Stránka „Porovnání“ je připravená k implementaci v pozdějším milníku.',
+        'placeholder' => true,
+    ], 'LAMBDA – Porovnání');
+});
 
 // API proxy (M4) – historie a ukládání pozorování.
 foreach (['/api/history', '/api/history.php'] as $apiPath) {

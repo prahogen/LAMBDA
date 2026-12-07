@@ -34,6 +34,7 @@ $pageId = $pageId ?? '';
         import { mountStickers } from '<?= e(url('public/js/stickers.js')) ?>';
         mountStickers();
     </script>
+    <?= $pageHeadAssets ?? '' ?>
 </head>
 <body data-page="<?= e($pageId) ?>" data-base="<?= e(url('/')) ?>">
 <a class="skip-link" href="#main">Přeskočit na obsah</a>
@@ -102,5 +103,6 @@ $pageId = $pageId ?? '';
         </li>
     </ul>
 </nav>
+    <?= $pageBodyAssets ?? '' ?>
 </body>
 </html>

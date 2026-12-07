@@ -6,6 +6,7 @@
 
 import { initDashboard } from './dashboard.js';
 import { initHistory } from './history.js';
+import { initMap } from './map.js';
 
 function init() {
     const page = document.body?.dataset.page ?? '';
@@ -19,6 +20,11 @@ function init() {
         const root = document.querySelector('[data-history]');
         if (root) {
             initHistory(root);
+        }
+    } else if (page === 'map') {
+        const root = document.querySelector('[data-map]');
+        if (root) {
+            initMap(root);
         }
     }
 }
