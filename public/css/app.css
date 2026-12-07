@@ -1215,3 +1215,31 @@ main.container {
         transform: none;
     }
 }
+
+/* Dekorativní nálepky – vzadu za obsahem, neklikací, jemně plavou. */
+.stickers-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sticker {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    animation: sticker-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes sticker-drift {
+    0% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+    100% { transform: translate(calc(var(--dx, 12px)), calc(var(--dy, -10px))) rotate(var(--r, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker {
+        animation: none;
+    }
+}

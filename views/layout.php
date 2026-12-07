@@ -30,6 +30,10 @@ $pageId = $pageId ?? '';
     >
     <link rel="stylesheet" href="<?= e(url('public/css/app.css')) ?>">
     <script type="module" src="<?= e(url('public/js/app.js')) ?>"></script>
+    <script type="module">
+        import { mountStickers } from '<?= e(url('public/js/stickers.js')) ?>';
+        mountStickers();
+    </script>
 </head>
 <body data-page="<?= e($pageId) ?>" data-base="<?= e(url('/')) ?>">
 <a class="skip-link" href="#main">Přeskočit na obsah</a>
