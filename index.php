@@ -13,6 +13,7 @@ require_once __DIR__ . '/src/Http.php';
 require_once __DIR__ . '/src/Alerts/Loader.php';
 require_once __DIR__ . '/src/Cache.php';
 require_once __DIR__ . '/src/Weather/OpenMeteo.php';
+require_once __DIR__ . '/src/Weather/ReverseGeocoder.php';
 
 // config.php je v .gitignore. Dokud neexistuje, použije se vzor, aby stránka nepadala.
 load_app_config();
@@ -69,6 +70,13 @@ foreach (['/api/forecast', '/api/forecast.php'] as $apiPath) {
 foreach (['/api/geocode', '/api/geocode.php'] as $apiPath) {
     $router->get($apiPath, static function (): void {
         require __DIR__ . '/api/geocode.php';
+    });
+}
+
+// Reverzní geokódování pro výchozí polohu zařízení (GET ?lat=..&lon=..).
+foreach (['/api/reverse', '/api/reverse.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/reverse.php';
     });
 }
 

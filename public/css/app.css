@@ -515,6 +515,39 @@ main.container {
     color: var(--color-danger);
 }
 
+.search-geolocate {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    margin-top: .9rem;
+}
+
+.geolocate-button {
+    margin-top: 0;
+    padding: .6rem .9rem;
+}
+
+.geolocate-button::before {
+    content: "◎";
+    font-size: 1.05em;
+    line-height: 1;
+}
+
+.geolocate-button:disabled {
+    opacity: .5;
+    cursor: wait;
+    transform: none;
+}
+
+.search-geolocate-note {
+    color: var(--color-text-dim);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
 .button {
     margin-top: 1rem;
     background: transparent;

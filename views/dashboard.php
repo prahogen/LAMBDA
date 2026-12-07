@@ -92,6 +92,12 @@ $pageId = 'dashboard';
     </form>
     <p class="hint" id="search-hint">Napište alespoň 2 znaky. V našeptávači se pohybujte šipkami a vyberte Enterem.</p>
     <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+    <?php if (!$isLocation): ?>
+        <div class="search-geolocate">
+            <button type="button" class="button geolocate-button" data-geolocate>Použít moji polohu</button>
+            <span class="search-geolocate-note">Výchozí přehled se řídí polohou vašeho zařízení.</span>
+        </div>
+    <?php endif; ?>
 </section>
 
 <noscript>

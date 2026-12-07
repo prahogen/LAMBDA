@@ -5,7 +5,7 @@
  * vykreslí data a propojí vyhledávač s navigací na /location.
  */
 
-import { appUrl, fetchForecast, isAbortError } from './api.js';
+import { appUrl, fetchForecast, fetchJson, isAbortError } from './api.js';
 import { setMascot } from './mascot.js';
 import { initSearch } from './search.js';
 import { renderForecast, setWeatherState } from './render.js';
@@ -13,6 +13,8 @@ import { renderWeatherChart } from './charts.js';
 
 const LAST_LOCATION_KEY = 'lambda:last';
 const FAVORITES_KEY = 'lambda:favorites';
+const DEVICE_LOCATION_KEY = 'lambda:geo';
+const DEVICE_LOCATION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 const DEFAULT_SUBTITLE = 'Aktuální podmínky a předpověď na 7 dní.';
 
@@ -86,6 +88,112 @@ export function saveLastLocation(location) {
 }
 
 /**
+ * Poslední poloha zjištěná z prohlížeče – používá se jako offline/záložní
+ * varianta, když uživatel přístup k poloze zablokuje.
+ *
+ * @returns {{lat: number, lon: number, name: string, country: string, admin1: string}|null}
+ */
+function getCachedDeviceLocation() {
+    const stored = readJson(DEVICE_LOCATION_KEY);
+    const location = normalizeLocation(stored);
+    if (!location) {
+        return null;
+    }
+
+    const savedAt = Date.parse(String(stored?.savedAt ?? ''));
+    if (!Number.isFinite(savedAt) || Date.now() - savedAt > DEVICE_LOCATION_MAX_AGE_MS) {
+        return null;
+    }
+
+    return location;
+}
+
+function saveDeviceLocation(location) {
+    const normalized = normalizeLocation(location);
+    if (!normalized) {
+        return;
+    }
+
+    writeJson(DEVICE_LOCATION_KEY, {
+        ...normalized,
+        savedAt: new Date().toISOString(),
+    });
+}
+
+/**
+ * @returns {Promise<'granted'|'prompt'|'denied'>}
+ */
+async function geolocationPermissionState() {
+    if (!navigator.permissions || typeof navigator.permissions.query !== 'function') {
+        return 'prompt';
+    }
+
+    try {
+        const status = await navigator.permissions.query({ name: 'geolocation' });
+        return status.state;
+    } catch {
+        return 'prompt';
+    }
+}
+
+/**
+ * @returns {Promise<{lat: number, lon: number}|null>}
+ */
+function requestDevicePosition() {
+    if (!('geolocation' in navigator)) {
+        return Promise.resolve(null);
+    }
+
+    return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+            (position) => resolve({
+                lat: position.coords.latitude,
+                lon: position.coords.longitude,
+            }),
+            () => resolve(null),
+            {
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 5 * 60 * 1000,
+            },
+        );
+    });
+}
+
+/**
+ * Zjistí polohu zařízení a zkusí ji převést na název místa.
+ * Nikdy nevyhazuje – při neúspěchu vrací null.
+ *
+ * @returns {Promise<{lat: number, lon: number, name: string, country: string, admin1: string}|null>}
+ */
+async function detectDeviceLocation() {
+    if ((await geolocationPermissionState()) === 'denied') {
+        return null;
+    }
+
+    const coords = await requestDevicePosition();
+    if (!coords) {
+        return null;
+    }
+
+    let resolved = null;
+    try {
+        const data = await fetchJson('/api/reverse', coords, { timeout: 12000 });
+        resolved = normalizeLocation(data?.location ?? null);
+    } catch {
+        resolved = null;
+    }
+
+    const location = resolved
+        ? { ...resolved, lat: coords.lat, lon: coords.lon }
+        : { lat: coords.lat, lon: coords.lon, name: 'Vaše poloha', country: '', admin1: '' };
+
+    saveDeviceLocation(location);
+
+    return location;
+}
+
+/**
  * Příprava pro M4 – oblíbené lokality v localStorage.
  * Zatím se jen čte/zapisuje pole, UI přijde v dalším milníku.
  */
@@ -131,7 +239,9 @@ function sameCoordinates(first, second) {
 }
 
 function subtitleFor(location) {
-    const parts = [location.country, location.admin1].filter((part) => part !== '');
+    const name = location.name.toLocaleLowerCase('cs');
+    const parts = [location.country, location.admin1]
+        .filter((part) => part !== '' && part.toLocaleLowerCase('cs') !== name);
 
     return parts.length > 0 ? parts.join(' · ') : DEFAULT_SUBTITLE;
 }
@@ -198,9 +308,7 @@ export function initDashboard(root) {
     let location = serverLocation;
 
     const storedLocation = getLastLocation();
-    if (!isLocationPage && storedLocation) {
-        location = storedLocation;
-    } else if (isLocationPage && storedLocation && sameCoordinates(storedLocation, serverLocation)) {
+    if (isLocationPage && storedLocation && sameCoordinates(storedLocation, serverLocation)) {
         // Server zná jen jméno a souřadnice, bohatší metadata vezmeme z posledního výběru.
         location = {
             ...serverLocation,
@@ -324,5 +432,65 @@ export function initDashboard(root) {
         });
     }
 
-    load(location);
+    const geolocateButton = document.querySelector('[data-geolocate]');
+
+    function applyLocation(next) {
+        location = next;
+        updateHeader(location);
+        load(location);
+    }
+
+    async function useDeviceLocation(announce) {
+        if (announce) {
+            setWeatherState(root, 'loading', { statusText: 'Zjišťuji vaši polohu…' });
+            updateMascot(root, 'mraky');
+        }
+        if (geolocateButton) {
+            geolocateButton.disabled = true;
+        }
+
+        const detected = await detectDeviceLocation();
+
+        if (geolocateButton) {
+            geolocateButton.disabled = false;
+        }
+        if (detected) {
+            applyLocation(detected);
+            return true;
+        }
+
+        return false;
+    }
+
+    if (geolocateButton) {
+        geolocateButton.addEventListener('click', async () => {
+            if (geolocateButton.disabled) {
+                return;
+            }
+
+            const detected = await useDeviceLocation(true);
+            if (!detected) {
+                setWeatherState(root, 'error', {
+                    message: 'Polohu se nepodařilo zjistit. Povolte přístup k poloze v prohlížeči, nebo lokalitu vyhledejte.',
+                });
+                updateMascot(root, 'bourka');
+            }
+        });
+    }
+
+    if (isLocationPage) {
+        load(location);
+        return;
+    }
+
+    // Výchozí dashboard se řídí polohou zařízení. Bez přístupu k poloze
+    // použijeme poslední vyhledanou lokalitu, dříve zjištěnou polohu, nebo Prahu.
+    setWeatherState(root, 'loading', { statusText: 'Zjišťuji vaši polohu…' });
+    useDeviceLocation(false).then((detected) => {
+        if (detected) {
+            return;
+        }
+
+        applyLocation(getLastLocation() ?? getCachedDeviceLocation() ?? serverLocation);
+    });
 }
