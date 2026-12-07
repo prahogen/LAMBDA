@@ -72,6 +72,13 @@ foreach (['/api/geocode', '/api/geocode.php'] as $apiPath) {
     });
 }
 
+// API proxy (M6) – porovnání Open-Meteo a MET Norway.
+foreach (['/api/compare', '/api/compare.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/compare.php';
+    });
+}
+
 // Stránka historie (M4).
 $router->get('/history', static function (array $params): void {
     render_view('history', [
@@ -122,11 +129,10 @@ $router->get('/alerts', static function (array $params): void {
     ], 'LAMBDA – Výstrahy');
 });
 
-// Placeholder pro zbývající budoucí stránky (M6).
+// Stránka porovnání (M6) – Open-Meteo versus MET Norway po hodinách.
 $router->get('/compare', static function (array $params): void {
-    render_view('404', [
-        'message' => 'Stránka „Porovnání“ je připravená k implementaci v pozdějším milníku.',
-        'placeholder' => true,
+    render_view('compare', [
+        'configLoaded' => APP_CONFIG_LOADED,
     ], 'LAMBDA – Porovnání');
 });
 

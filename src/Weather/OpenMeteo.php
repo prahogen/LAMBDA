@@ -29,6 +29,16 @@ final class OpenMeteo
      */
     public function forecast(float $lat, float $lon): array
     {
+        $raw = $this->http->get($this->forecastUrl($lat, $lon));
+
+        return $this->normalizeResponse($raw);
+    }
+
+    /**
+     * Plná URL pro předpověď (pro opakované nebo souběžné volání).
+     */
+    public function forecastUrl(float $lat, float $lon): string
+    {
         $query = http_build_query([
             'latitude' => $lat,
             'longitude' => $lon,
@@ -39,8 +49,17 @@ final class OpenMeteo
             'forecast_days' => 14,
         ], '', '&', PHP_QUERY_RFC3986);
 
-        $raw = $this->http->get(self::FORECAST_URL . '?' . $query);
+        return self::FORECAST_URL . '?' . $query;
+    }
 
+    /**
+     * Normalizuje surovou odpověď Open-Meteo do jednotné struktury.
+     *
+     * @param array<string, mixed> $raw
+     * @return array<string, mixed> current, hourly[], daily[], location, units, fetched_at, source
+     */
+    public function normalizeResponse(array $raw): array
+    {
         return [
             'current' => $this->normalizeCurrent($raw['current'] ?? null),
             'hourly' => $this->normalizeSeries($raw['hourly'] ?? null, [
@@ -69,6 +88,7 @@ final class OpenMeteo
                 'timezone' => $this->text($raw['timezone'] ?? null),
             ],
             'units' => $this->normalizeUnits($raw['current_units'] ?? null, $raw['hourly_units'] ?? null, $raw['daily_units'] ?? null),
+            'utc_offset_seconds' => $this->number($raw['utc_offset_seconds'] ?? null),
             'fetched_at' => gmdate('Y-m-d\TH:i:s\Z'),
             'source' => 'open-meteo',
         ];

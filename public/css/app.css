@@ -1638,3 +1638,69 @@ main.container {
         animation: none;
     }
 }
+
+/* ===== Porovnání (M6) ===== */
+.compare-wrap {
+    margin-top: 1rem;
+    overflow: auto;
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.compare-table th {
+    text-align: left;
+    padding: .55rem .75rem;
+    border-bottom: var(--border-strong);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    background: var(--color-surface);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.compare-table td {
+    padding: .55rem .75rem;
+    border-bottom: var(--border);
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.compare-table tr:last-child td {
+    border-bottom: none;
+}
+
+.compare-table tr:hover td {
+    background: var(--color-surface-2);
+}
+
+.compare-col-time,
+.compare-col-diff {
+    font-family: var(--font-mono);
+}
+
+.compare-time,
+.compare-diff {
+    font-family: var(--font-mono);
+}
+
+.compare-cell--warn {
+    color: var(--color-warning);
+}
+
+.compare-diff--warn {
+    color: var(--color-warning);
+    background: rgba(240, 168, 120, .08);
+}

@@ -7,6 +7,7 @@
 import { initDashboard } from './dashboard.js';
 import { initHistory } from './history.js';
 import { initMap } from './map.js';
+import { initCompare } from './compare.js';
 
 function init() {
     const page = document.body?.dataset.page ?? '';
@@ -25,6 +26,11 @@ function init() {
         const root = document.querySelector('[data-map]');
         if (root) {
             initMap(root);
+        }
+    } else if (page === 'compare') {
+        const root = document.querySelector('[data-compare]');
+        if (root) {
+            initCompare(root);
         }
     }
 }
