@@ -9,6 +9,7 @@ import { appUrl, fetchForecast, isAbortError } from './api.js';
 import { setMascot } from './mascot.js';
 import { initSearch } from './search.js';
 import { renderForecast, setWeatherState } from './render.js';
+import { renderWeatherChart } from './charts.js';
 
 const LAST_LOCATION_KEY = 'lambda:last';
 const FAVORITES_KEY = 'lambda:favorites';
@@ -210,6 +211,33 @@ export function initDashboard(root) {
 
     updateHeader(location);
 
+    const chartCanvas = root.querySelector('#weather-chart');
+    let activeRange = '24h';
+    let lastForecast = null;
+
+    function updateChart(forecast) {
+        if (!chartCanvas) {
+            return;
+        }
+        const hourly = Array.isArray(forecast?.hourly) ? forecast.hourly : [];
+        const hours = activeRange === '24h' ? 24 : activeRange === '7d' ? 168 : 336;
+        const slice = hourly.slice(0, hours);
+        renderWeatherChart(chartCanvas, [
+            {
+                label: 'Teplota',
+                unit: '°C',
+                color: 'var(--color-accent)',
+                data: slice.map((point) => ({ t: point.time, value: point.temperature })),
+            },
+            {
+                label: 'Srážky',
+                unit: 'mm',
+                color: 'var(--color-success)',
+                data: slice.map((point) => ({ t: point.time, value: point.precipitation })),
+            },
+        ], { range: activeRange, height: 260 });
+    }
+
     let controller = null;
 
     function load(forecastLocation) {
@@ -229,6 +257,8 @@ export function initDashboard(root) {
                 }
 
                 renderForecast(root, forecast);
+                updateChart(forecast);
+                lastForecast = forecast;
                 const cached = forecast?.cached === true
                     || forecast?.from_cache === true
                     || forecast?.stale === true;
@@ -275,6 +305,24 @@ export function initDashboard(root) {
             window.location.assign(buildLocationUrl(selected));
         },
     });
+
+    const rangeGroup = root.querySelector('.chart-range');
+    if (rangeGroup) {
+        rangeGroup.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-range]');
+            if (!button || button.classList.contains('is-active')) {
+                return;
+            }
+            rangeGroup.querySelectorAll('.chart-range-button').forEach((button) => {
+                button.classList.remove('is-active');
+            });
+            button.classList.add('is-active');
+            activeRange = button.dataset.range ?? '24h';
+            if (lastForecast) {
+                updateChart(lastForecast);
+            }
+        });
+    }
 
     load(location);
 }

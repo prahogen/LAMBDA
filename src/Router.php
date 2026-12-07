@@ -17,7 +17,27 @@ final class Router
      */
     public function get(string $path, callable $handler): void
     {
-        $this->routes[$this->normalizePath($path)] = $handler;
+        $this->addRoute('GET', $path, $handler);
+    }
+
+    /**
+     * Zaregistruje POST routu.
+     *
+     * @param callable(array<string, mixed>): void $handler
+     */
+    public function post(string $path, callable $handler): void
+    {
+        $this->addRoute('POST', $path, $handler);
+    }
+
+    /**
+     * Zaregistruje routu pod danou HTTP metodou.
+     *
+     * @param callable(array<string, mixed>): void $handler
+     */
+    private function addRoute(string $method, string $path, callable $handler): void
+    {
+        $this->routes[$method . '|' . $this->normalizePath($path)] = $handler;
     }
 
     /**
@@ -48,15 +68,30 @@ final class Router
             $params = [];
         }
 
-        if (isset($this->routes[$path])) {
-            if ($method === 'GET' || $method === 'HEAD') {
-                $this->routes[$path]($params);
+        $key = $method . '|' . $path;
+        if (isset($this->routes[$key])) {
+            $this->routes[$key]($params);
 
-                return;
+            return;
+        }
+
+        if ($method === 'GET' || $method === 'HEAD') {
+            $this->notFound('Požadovaná stránka neexistuje.', 404);
+
+            return;
+        }
+
+        // Cesta existuje pod jinou metodou → 405 Method Not Allowed.
+        $allowed = [];
+        foreach ($this->routes as $registeredKey => $handler) {
+            $parts = explode('|', $registeredKey, 2);
+            if ($parts[1] === $path) {
+                $allowed[] = $parts[0];
             }
-
-            header('Allow: GET, HEAD');
-            $this->notFound('Podporovány jsou pouze požadavky GET a HEAD.', 405);
+        }
+        if ($allowed !== []) {
+            header('Allow: ' . implode(', ', array_unique($allowed)));
+            $this->notFound('Tato metoda pro danou cestu není povolena.', 405);
 
             return;
         }

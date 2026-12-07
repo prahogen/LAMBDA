@@ -71,12 +71,18 @@ foreach (['/api/geocode', '/api/geocode.php'] as $apiPath) {
     });
 }
 
+// Stránka historie (M4).
+$router->get('/history', static function (array $params): void {
+    render_view('history', [
+        'configLoaded' => APP_CONFIG_LOADED,
+    ], 'LAMBDA – Historie');
+});
+
 // Routy budoucích stránek jsou zaregistrované už teď, aby navigace nevedla na chybu.
-// Obsah se doplní v milnících M4–M6, zatím jde o informační placeholder.
+// Obsah se doplní v milnících M5–M6, zatím jde o informační placeholder.
 $placeholderPages = [
     '/compare' => 'Porovnání',
     '/map' => 'Mapy',
-    '/history' => 'Historie',
     '/alerts' => 'Výstrahy',
 ];
 foreach ($placeholderPages as $path => $label) {
@@ -85,6 +91,21 @@ foreach ($placeholderPages as $path => $label) {
             'message' => 'Stránka „' . $label . '“ je připravená k implementaci v pozdějším milníku.',
             'placeholder' => true,
         ], 'LAMBDA – ' . $label);
+    });
+}
+
+// API proxy (M4) – historie a ukládání pozorování.
+foreach (['/api/history', '/api/history.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/history.php';
+    });
+}
+foreach (['/api/observation', '/api/observation.php'] as $apiPath) {
+    $router->get($apiPath, static function (): void {
+        require __DIR__ . '/api/observation.php';
+    });
+    $router->post($apiPath, static function (): void {
+        require __DIR__ . '/api/observation.php';
     });
 }
 

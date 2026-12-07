@@ -162,3 +162,14 @@ export function searchLocations(query, options = {}) {
         params: { q: query },
     });
 }
+
+/**
+ * Obecný JSON GET požadavek na vlastní API.
+ *
+ * @param {string} path Cesta v rámci aplikace, např. /api/history.
+ * @param {Record<string, string|number>|null} params Query parametry.
+ * @param {{timeout?: number, signal?: AbortSignal}} [options]
+ */
+export function fetchJson(path, params = null, options = {}) {
+    return requestJson(path, { ...options, params });
+}

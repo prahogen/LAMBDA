@@ -5,6 +5,7 @@
  */
 
 import { initDashboard } from './dashboard.js';
+import { initHistory } from './history.js';
 
 function init() {
     const page = document.body?.dataset.page ?? '';
@@ -13,6 +14,11 @@ function init() {
         const root = document.querySelector('[data-dashboard]');
         if (root) {
             initDashboard(root);
+        }
+    } else if (page === 'history') {
+        const root = document.querySelector('[data-history]');
+        if (root) {
+            initHistory(root);
         }
     }
 }

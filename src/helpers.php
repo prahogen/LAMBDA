@@ -181,6 +181,61 @@ function clean_text_param(mixed $value, int $maxLength = 100): string
 }
 
 /**
+ * Normalizuje datumový čas z vstupu na 'Y-m-d H:i:s'. Akceptuje ISO datum i časové razítko.
+ * Vrací null pro neplatný nebo chybějící vstup.
+ */
+function parse_iso_datetime(?string $value): ?string
+{
+    if ($value === null || $value === '') {
+        return null;
+    }
+
+    $formats = [
+        'Y-m-d\TH:i:s',
+        'Y-m-d\TH:i',
+        'Y-m-d H:i:s',
+        'Y-m-d H:i',
+        'Y-m-d',
+    ];
+
+    foreach ($formats as $format) {
+        $date = DateTimeImmutable::createFromFormat($format, $value);
+        if ($date !== false && $date->format($format) === $value) {
+            return $date->format('Y-m-d H:i:s');
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Najde lokalitu podle souřadnic, nebo ji vytvoří. Vrací id lokality.
+ */
+function find_or_create_location(PDO $pdo, float $latitude, float $longitude): int
+{
+    $statement = $pdo->prepare(
+        'SELECT id FROM locations WHERE latitude = :latitude AND longitude = :longitude LIMIT 1'
+    );
+    $statement->execute([':latitude' => $latitude, ':longitude' => $longitude]);
+    $row = $statement->fetch();
+
+    if (is_array($row)) {
+        return (int) $row['id'];
+    }
+
+    $insert = $pdo->prepare(
+        'INSERT INTO locations (name, latitude, longitude) VALUES (:name, :latitude, :longitude)'
+    );
+    $insert->execute([
+        ':name' => '',
+        ':latitude' => $latitude,
+        ':longitude' => $longitude,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
+
+/**
  * Vyrendruje view uvnitř layoutu. Data jsou uvnitř view dostupná jako proměnné.
  * Výstup view je HTML od důvěryhodného kódu; všechny hodnoty se v view escapují přes e().
  */

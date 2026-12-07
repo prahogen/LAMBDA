@@ -234,9 +234,22 @@ $pageId = 'dashboard';
         </section>
 
         <section class="card card--chart" aria-labelledby="chart-title">
-            <h2 id="chart-title"><span class="section-num" aria-hidden="true">04</span> Graf vývoje počasí</h2>
-            <div class="chart-skeleton" role="img" aria-label="Místo pro graf teploty a srážek. Graf se doplní v milníku M4.">
-                <span>Graf se doplní v milníku M4</span>
+            <div class="card-head">
+                <h2 id="chart-title"><span class="section-num" aria-hidden="true">04</span> Graf vývoje počasí</h2>
+                <div class="chart-range" role="group" aria-label="Rozsah grafu">
+                    <button type="button" class="chart-range-button is-active" data-range="24h">24 h</button>
+                    <button type="button" class="chart-range-button" data-range="7d">7 d</button>
+                    <button type="button" class="chart-range-button" data-range="14d">14 d</button>
+                </div>
+            </div>
+            <div class="chart-wrap">
+                <canvas
+                    id="weather-chart"
+                    width="720"
+                    height="260"
+                    role="img"
+                    aria-label="Graf teploty a srážek z hodinové předpovědi"
+                ></canvas>
             </div>
         </section>
     </div>
