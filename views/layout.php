@@ -31,8 +31,8 @@ $pageId = $pageId ?? '';
     <link rel="stylesheet" href="<?= e(url('public/css/app.css')) ?>">
     <script type="module" src="<?= e(url('public/js/app.js')) ?>"></script>
     <script type="module">
-        import { mountStickers } from '<?= e(url('public/js/stickers.js')) ?>';
-        mountStickers();
+        import { mountLambdas } from '<?= e(url('public/js/lambdas.js')) ?>';
+        mountLambdas();
     </script>
     <?= $pageHeadAssets ?? '' ?>
 </head>

@@ -1352,8 +1352,8 @@ main.container {
     border-bottom: none;
 }
 
-/* Dekorativní nálepky – vzadu za obsahem, neklikací, jemně plavou. */
-.stickers-layer {
+/* Dekorativní animované lambdy – vzadu za obsahem, neklikací, jemně plavou. */
+.lambda-field {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -1361,21 +1361,37 @@ main.container {
     overflow: hidden;
 }
 
-.sticker {
+.lambda-glyph {
     position: absolute;
+    display: block;
+    line-height: 1;
+    font-family: "Manrope", "DM Sans", system-ui, sans-serif;
+    font-weight: 600;
     pointer-events: none;
     user-select: none;
     will-change: transform;
-    animation: sticker-drift 8s ease-in-out infinite alternate;
+    animation-name: lambda-float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
 }
 
-@keyframes sticker-drift {
-    0% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
-    100% { transform: translate(calc(var(--dx, 12px)), calc(var(--dy, -10px))) rotate(var(--r, 0deg)); }
+@keyframes lambda-float {
+    0% {
+        opacity: var(--op, .1);
+        transform: translate(0, 0) rotate(var(--rot, 0deg)) scale(1);
+    }
+    50% {
+        opacity: calc(var(--op, .1) * 1.7);
+    }
+    100% {
+        opacity: var(--op, .1);
+        transform: translate(var(--dx, 14px), var(--dy, -12px)) rotate(var(--rot, 0deg)) scale(1.06);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sticker {
+    .lambda-glyph {
         animation: none;
     }
 }
