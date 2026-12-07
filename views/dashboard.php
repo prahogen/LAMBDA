@@ -135,7 +135,7 @@ $pageId = 'dashboard';
     <div class="dashboard-grid" data-weather-grid aria-busy="true">
         <section class="card card--current" aria-labelledby="current-title" data-current>
             <div class="card-head">
-                <h2 id="current-title">Aktuální počasí</h2>
+                <h2 id="current-title"><span class="section-num" aria-hidden="true">01</span> Aktuální počasí</h2>
                 <div class="card-badges">
                     <span class="day-badge" data-day-badge>—</span>
                     <span class="cache-badge" data-cache-badge hidden>Z cache</span>
@@ -201,7 +201,7 @@ $pageId = 'dashboard';
 
         <section class="card card--hourly" aria-labelledby="hourly-title">
             <div class="card-head">
-                <h2 id="hourly-title">Hodinová předpověď</h2>
+                <h2 id="hourly-title"><span class="section-num" aria-hidden="true">02</span> Hodinová předpověď</h2>
                 <span class="card-note">příštích 24 h</span>
             </div>
             <div class="hourly-strip" data-hourly role="list" aria-label="Hodinová předpověď na 24 hodin">
@@ -218,7 +218,7 @@ $pageId = 'dashboard';
 
         <section class="card card--daily" aria-labelledby="daily-title">
             <div class="card-head">
-                <h2 id="daily-title">Denní předpověď</h2>
+                <h2 id="daily-title"><span class="section-num" aria-hidden="true">03</span> Denní předpověď</h2>
                 <span class="card-note">7 dní</span>
             </div>
             <div class="daily-grid" data-daily role="list" aria-label="Denní předpověď na 7 dní">
@@ -234,7 +234,7 @@ $pageId = 'dashboard';
         </section>
 
         <section class="card card--chart" aria-labelledby="chart-title">
-            <h2 id="chart-title">Graf vývoje počasí</h2>
+            <h2 id="chart-title"><span class="section-num" aria-hidden="true">04</span> Graf vývoje počasí</h2>
             <div class="chart-skeleton" role="img" aria-label="Místo pro graf teploty a srážek. Graf se doplní v milníku M4.">
                 <span>Graf se doplní v milníku M4</span>
             </div>

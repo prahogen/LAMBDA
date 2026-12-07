@@ -16,11 +16,18 @@ $pageId = $pageId ?? '';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0e14">
     <meta name="description" content="LAMBDA – přehled počasí z více zdrojů">
     <title><?= e($pageTitle) ?></title>
     <?php if (defined('APP_URL')): ?>
         <link rel="canonical" href="<?= e(rtrim(APP_URL, '/') . '/') ?>">
     <?php endif; ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    >
     <link rel="stylesheet" href="<?= e(url('public/css/app.css')) ?>">
     <script type="module" src="<?= e(url('public/js/app.js')) ?>"></script>
 </head>
@@ -29,9 +36,9 @@ $pageId = $pageId ?? '';
 
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="<?= e(url('/')) ?>" aria-label="LAMBDA – zpět na přehled">
+        <a class="brand" href="<?= e(url('/')) ?>" aria-label="lambda – zpět na přehled">
             <span class="brand-mark brand-mark--text" aria-hidden="true">λ</span>
-            <span>LAMBDA</span>
+            <span class="brand-word">lambda</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Hlavní navigace">

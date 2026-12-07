@@ -1,26 +1,38 @@
-/* LAMBDA – design tokens a základní rozvržení (M1). Mobile-first, tmavé téma. */
+/* LAMBDA – vizuální vrstva ve stylu veight.dev (tmavá varianta).
+   Mobile-first, žádný build step, pouze CSS custom properties. */
 
 :root {
     color-scheme: dark;
 
-    --color-bg: #0B1220;
-    --color-surface: #121A2B;
-    --color-surface-2: #19243A;
-    --color-accent: #4CC9F0;
-    --color-text: #E6EDF7;
-    --color-muted: #8A9BB4;
-    --color-warning: #F4A261;
-    --color-danger: #E63946;
-    --color-success: #2EC4B6;
+    /* Paleta z maskota – petrolejová, cyan a indigo. */
+    --color-bg: #060f16;
+    --color-surface: #0b2230;
+    --color-surface-2: #0f2c3d;
+    --color-text: #eaf6f8;
+    --color-muted: #8aa6b2;
+    --color-accent: #6fd3e8;
+    --color-accent-soft: rgba(111, 211, 232, .08);
+    --color-accent-line: rgba(111, 211, 232, .4);
+    --color-accent-2: #8b8ad9;
+    --color-accent-2-soft: rgba(139, 138, 217, .09);
+    --color-warning: #f0a878;
+    --color-danger: #e8798a;
+    --color-success: #46c3b2;
 
-    --border: 1px solid rgba(255, 255, 255, .06);
-    --border-strong: 1px solid rgba(255, 255, 255, .14);
-    --radius: 16px;
-    --radius-sm: 10px;
+    --color-line: #1c3a49;
+    --line: var(--color-line);
+    --line-soft: #142e3b;
+    --border: 1px solid var(--line);
+    --border-strong: 1px solid #2a5062;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
     --space: 1rem;
-    --skeleton-base: #1B2740;
-    --skeleton-highlight: #2A3956;
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --skeleton-base: #12303d;
+
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* Reset */
@@ -43,13 +55,35 @@ body {
     margin: 0;
     background: var(--color-bg);
     color: var(--color-text);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.5;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, p, dl, dd, figure {
+::selection {
+    background: rgba(111, 211, 232, .24);
+    color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
     margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.02em;
 }
 
 ul {
@@ -70,7 +104,7 @@ a {
 }
 
 a:hover {
-    text-decoration: underline;
+    color: #a8d8d8;
 }
 
 button,
@@ -80,7 +114,7 @@ input {
 
 :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 .sr-only {
@@ -100,9 +134,15 @@ input {
     top: -100px;
     left: var(--space);
     z-index: 100;
-    padding: .5rem .75rem;
-    background: var(--color-surface-2);
-    border-radius: var(--radius-sm);
+    padding: .55rem .8rem;
+    border: var(--border);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
 .skip-link:focus {
@@ -120,8 +160,9 @@ input {
     top: 0;
     z-index: 10;
     border-bottom: var(--border);
-    background: rgba(11, 18, 32, .92);
-    backdrop-filter: blur(8px);
+    background: rgba(6, 15, 22, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .header-inner {
@@ -129,7 +170,7 @@ input {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 64px;
+    min-height: 66px;
 }
 
 .brand {
@@ -137,12 +178,15 @@ input {
     align-items: center;
     gap: .5rem;
     color: var(--color-text);
-    font-weight: 700;
-    letter-spacing: .08em;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
 }
 
 .brand:hover {
-    text-decoration: none;
+    color: var(--color-text);
 }
 
 .brand-mark {
@@ -151,15 +195,17 @@ input {
     color: var(--color-accent);
 }
 
-/* Logo je doslova znak lambda. */
+/* Logo je doslova znak lambda – akcentní, wordmark drží Manrope 800. */
 .brand-mark--text {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: auto;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.9rem;
-    font-weight: 400;
+    color: var(--color-accent);
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0;
     line-height: 1;
     transform: translateY(-1px);
 }
@@ -170,34 +216,59 @@ input {
 
 .desktop-nav ul {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.6rem;
 }
 
 .desktop-nav a {
+    position: relative;
     display: inline-block;
-    padding: .4rem 0;
+    padding: .45rem 0;
     color: var(--color-muted);
-    font-size: .9rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    transition: color .18s ease;
+}
+
+.desktop-nav a::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: .4em;
+    color: var(--color-accent);
+    font-size: .9em;
+    opacity: .38;
+    transition: opacity .18s ease, transform .18s ease;
 }
 
 .desktop-nav a:hover {
     color: var(--color-text);
-    text-decoration: none;
+}
+
+.desktop-nav a:hover::after {
+    opacity: 1;
+    transform: translate(1px, -1px);
 }
 
 main.container {
-    padding-block: 1.5rem 6rem;
+    padding-block: 2rem 6rem;
 }
 
 .page-head {
-    margin-bottom: 1.25rem;
+    display: grid;
+    gap: .55rem;
+    margin-bottom: 2rem;
 }
 
 .page-head h1,
 .error-card h1 {
-    font-size: clamp(1.5rem, 5vw, 2.25rem);
-    line-height: 1.2;
+    font-size: clamp(2.4rem, 8vw, 4.75rem);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -.04em;
     overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .subtitle,
@@ -208,40 +279,77 @@ main.container {
 }
 
 .subtitle {
-    margin-top: .35rem;
-    font-size: .95rem;
+    margin-top: .1rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    line-height: 1.7;
+    text-transform: uppercase;
 }
 
 .hint {
-    margin-top: .5rem;
-    font-size: .8rem;
+    margin-top: .55rem;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .6px;
+    line-height: 1.75;
 }
 
 .notice {
-    margin-bottom: 1rem;
-    padding: .75rem 1rem;
-    border-left: 3px solid var(--color-warning);
-    border-radius: var(--radius-sm);
-    background: rgba(244, 162, 97, .08);
-    font-size: .9rem;
+    margin-bottom: 1.25rem;
+    padding: .8rem 1rem;
+    border: var(--border);
+    border-left: 2px solid var(--color-warning);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 13px;
 }
 
 .notice code {
     color: var(--color-warning);
+    font-family: var(--font-mono);
+    font-size: .95em;
 }
 
 /* Karty a ovládací prvky */
 .card {
-    padding: 1.25rem;
+    padding: 1.35rem;
     border: var(--border);
     border-radius: var(--radius);
     background: var(--color-surface);
+    transition: transform .22s ease, border-color .22s ease, background-color .22s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(111, 211, 232, .4);
+    background: var(--color-surface-2);
 }
 
 .card h2 {
-    margin-bottom: 1rem;
-    font-size: 1rem;
-    font-weight: 600;
+    margin-bottom: 0;
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+}
+
+.section-num {
+    margin-right: .55em;
+    color: var(--color-accent-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    vertical-align: .18em;
+}
+
+.section-num::after {
+    content: "/";
+    margin-left: .65em;
+    color: #4f7282;
 }
 
 .dashboard-grid {
@@ -254,7 +362,7 @@ main.container {
 }
 
 .search-section {
-    margin-bottom: 1.25rem;
+    margin-bottom: 2rem;
 }
 
 .search {
@@ -266,54 +374,100 @@ main.container {
 .search input {
     flex: 1 1 auto;
     min-width: 0;
-    padding: .85rem 1rem;
-    border: var(--border-strong);
+    padding: .95rem 1rem;
+    border: var(--border);
     border-radius: var(--radius-sm);
-    background: var(--color-surface-2);
+    background: var(--color-surface);
     color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
 
 .search input::placeholder {
     color: var(--color-muted);
 }
 
+.search input:hover {
+    border-color: #2a5468;
+}
+
+.search input:focus {
+    border-color: var(--color-accent);
+    background: var(--color-surface-2);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(111, 211, 232, .12);
+}
+
 .search button,
 .button {
-    padding: .85rem 1.1rem;
-    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .85rem 1.15rem;
+    border: 1px solid var(--color-accent);
     border-radius: var(--radius-sm);
     background: var(--color-accent);
-    color: #04121B;
-    font-weight: 600;
+    color: #061319;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.search button::after {
+    content: "↗";
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.search button:hover,
+.button:hover {
+    transform: translateY(-1px);
+    background: #8fe5f4;
+    border-color: #8fe5f4;
+    color: #061319;
+}
+
+.search button:active,
+.button:active {
+    transform: translateY(0);
 }
 
 .search button:disabled {
-    opacity: .5;
+    opacity: .45;
     cursor: not-allowed;
+    transform: none;
 }
 
 .search-results {
     position: absolute;
     z-index: 30;
-    top: calc(100% + .35rem);
+    top: calc(100% + .5rem);
     right: 0;
     left: 0;
     max-height: min(320px, 50vh);
     padding: .3rem;
     overflow-y: auto;
-    border: var(--border-strong);
+    border: var(--border);
     border-radius: var(--radius-sm);
-    background: var(--color-surface-2);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .38);
+    background: var(--color-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
 }
 
 .search-option {
     display: grid;
-    gap: .1rem;
-    padding: .6rem .7rem;
-    border-radius: 7px;
+    gap: .12rem;
+    padding: .65rem .8rem;
+    border: 1px solid transparent;
+    border-left: 2px solid transparent;
+    border-radius: var(--radius-xs);
     cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
 }
 
 .search-option + .search-option {
@@ -322,27 +476,39 @@ main.container {
 
 .search-option:hover,
 .search-option.is-active {
-    background: rgba(76, 201, 240, .14);
+    border-color: var(--line);
+    border-left-color: var(--color-accent);
+    background: var(--color-surface-2);
 }
 
 .search-option[aria-selected="true"] {
-    background: rgba(76, 201, 240, .2);
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-soft);
 }
 
 .search-option-name {
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .search-option-meta {
     color: var(--color-muted);
-    font-size: .78rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
 .search-status {
-    min-height: 1.25em;
-    margin-top: .35rem;
+    min-height: 1.4em;
+    margin-top: .4rem;
     color: var(--color-muted);
-    font-size: .8rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    line-height: 1.7;
+    text-transform: uppercase;
 }
 
 .search-status.is-error {
@@ -350,23 +516,36 @@ main.container {
 }
 
 .button {
-    display: inline-block;
     margin-top: 1rem;
-    cursor: pointer;
+    background: transparent;
+    color: var(--color-accent);
+}
+
+.button:hover {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.button[href]::after {
+    content: "↗";
+    font-size: 1.1em;
 }
 
 .eyebrow {
     margin-bottom: .5rem;
-    color: var(--color-accent);
-    font-size: .8rem;
-    font-weight: 700;
-    letter-spacing: .12em;
+    color: var(--color-accent-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 
 .error-card p:not(.eyebrow) {
     margin-top: .75rem;
     color: var(--color-muted);
+    font-size: 14px;
 }
 
 /* Aktuální počasí */
@@ -375,7 +554,9 @@ main.container {
     align-items: flex-start;
     justify-content: space-between;
     gap: .75rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .card-head h2 {
@@ -391,68 +572,70 @@ main.container {
 
 .card-note {
     color: var(--color-muted);
-    font-size: .78rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .9px;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
 .cache-badge,
 .day-badge {
     display: inline-block;
-    padding: .18rem .5rem;
+    padding: .28rem .5rem;
     border: var(--border);
-    border-radius: 999px;
+    border-radius: 4px;
+    background: transparent;
     color: var(--color-muted);
-    background: rgba(255, 255, 255, .03);
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: .03em;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .9px;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
 .day-badge:not(.is-night) {
+    border-color: rgba(240, 168, 120, .3);
+    background: rgba(240, 168, 120, .07);
     color: var(--color-warning);
-    background: rgba(244, 162, 97, .1);
-    border-color: rgba(244, 162, 97, .22);
 }
 
 .day-badge.is-night {
-    color: var(--color-accent);
-    background: rgba(76, 201, 240, .1);
-    border-color: rgba(76, 201, 240, .22);
+    border-color: rgba(139, 138, 217, .34);
+    background: var(--color-accent-2-soft);
+    color: var(--color-accent-2);
 }
 
 .cache-badge {
+    border-color: rgba(240, 168, 120, .3);
+    background: rgba(240, 168, 120, .07);
     color: var(--color-warning);
-    background: rgba(244, 162, 97, .1);
-    border-color: rgba(244, 162, 97, .22);
 }
 
 .card--current {
-    transition: background-color .2s ease;
+    transition: transform .22s ease, border-color .22s ease, background-color .22s ease;
 }
 
-.card--current.is-day {
-    background:
-        linear-gradient(180deg, rgba(244, 162, 97, .08), transparent 55%),
-        var(--color-surface);
-}
-
+.card--current.is-day,
 .card--current.is-night {
-    background:
-        linear-gradient(180deg, rgba(76, 201, 240, .08), transparent 55%),
-        var(--color-surface);
+    background: var(--color-surface);
+}
+
+.card--current:hover {
+    background: var(--color-surface-2);
 }
 
 .current-main {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.15rem;
 }
 
 .current-icon {
     flex: 0 0 auto;
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
     color: var(--color-accent);
 }
 
@@ -466,71 +649,92 @@ main.container {
 }
 
 .temperature {
-    font-size: clamp(2.6rem, 12vw, 4.25rem);
-    font-weight: 600;
-    line-height: 1;
+    font-family: var(--font-head);
+    font-size: clamp(3.5rem, 16vw, 5.25rem);
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.04em;
     font-variant-numeric: tabular-nums;
 }
 
 .temperature-unit {
-    margin-left: .12em;
+    margin-left: .08em;
     color: var(--color-muted);
-    font-size: .38em;
-    font-weight: 500;
-    vertical-align: .55em;
+    font-family: var(--font-mono);
+    font-size: .18em;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: .75em;
 }
 
 .current-desc {
-    margin-top: .4rem;
+    margin-top: .55rem;
     color: var(--color-text);
-    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .current-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .5rem;
+    gap: .25rem .6rem;
     margin-top: .9rem;
     color: var(--color-muted);
-    font-size: .82rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
 }
 
 .current-dot {
-    opacity: .6;
+    opacity: .55;
 }
 
 .metric-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .9rem 1rem;
-    margin-top: 1.25rem;
+    gap: .85rem 1rem;
+    margin-top: 1.35rem;
 }
 
 .metric {
     min-width: 0;
+    padding-top: .65rem;
+    border-top: 1px solid var(--line-soft);
 }
 
 .metric dt {
     color: var(--color-muted);
-    font-size: .75rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .9px;
+    text-transform: uppercase;
 }
 
 .metric dd {
+    margin-top: .15rem;
+    font-size: 14px;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 
-/* Maskot Patch – dekorativní průvodce, místo je rezervované pevnou velikostí. */
+/* Maskot Patch – dekorativní průvodce, usazený do spodní linky karty. */
 .mascot {
     display: flex;
     justify-content: flex-end;
-    margin-top: .75rem;
+    margin-top: 1.35rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--line-soft);
 }
 
 .mascot-img {
     flex: 0 0 auto;
-    width: 72px;
-    height: 72px;
+    width: 82px;
+    height: 82px;
     object-fit: contain;
+    opacity: .94;
     animation: lambda-mascot-float 3s ease-in-out infinite;
 }
 
@@ -542,13 +746,27 @@ main.container {
 /* Pás hodinové předpovědi a denní mřížka */
 .hourly-strip {
     display: flex;
-    gap: .75rem;
+    gap: .6rem;
     overflow-x: auto;
-    padding-bottom: .5rem;
+    padding-bottom: .75rem;
     scroll-snap-type: x proximity;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
     -webkit-overflow-scrolling: touch;
+}
+
+.hourly-strip::-webkit-scrollbar {
+    height: 4px;
+}
+
+.hourly-strip::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hourly-strip::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background: var(--line);
 }
 
 .hour-skeleton,
@@ -571,25 +789,39 @@ main.container {
 
 .hour {
     gap: .45rem;
-    padding: .6rem .25rem;
+    padding: .85rem .3rem;
     border: var(--border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, .02);
+    background: transparent;
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.hour:hover {
+    transform: translateY(-3px);
+    border-color: rgba(111, 211, 232, .4);
+    background: var(--color-surface-2);
 }
 
 .hour--now {
-    border-color: rgba(76, 201, 240, .45);
-    background: rgba(76, 201, 240, .09);
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+}
+
+.hour--now .hour-time {
+    color: var(--color-accent);
 }
 
 .hour-time {
     color: var(--color-muted);
-    font-size: .78rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
 .hour-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     color: var(--color-accent);
 }
 
@@ -599,13 +831,15 @@ main.container {
 }
 
 .hour-temp {
-    font-size: .95rem;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .hour-precip {
     color: var(--color-accent);
-    font-size: .72rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .5px;
 }
 
 .daily-grid {
@@ -617,29 +851,42 @@ main.container {
 .day {
     align-content: start;
     gap: .35rem;
-    padding: .7rem .5rem;
+    padding: .85rem .5rem;
     border: var(--border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, .02);
+    background: transparent;
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.day:hover {
+    transform: translateY(-3px);
+    border-color: rgba(111, 211, 232, .4);
+    background: var(--color-surface-2);
 }
 
 .day--today {
-    border-color: rgba(76, 201, 240, .5);
-    background: rgba(76, 201, 240, .09);
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
 }
 
 .day-name {
-    font-weight: 600;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.2px;
 }
 
 .day-date {
     color: var(--color-muted);
-    font-size: .72rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
 }
 
 .day-icon {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     margin-block: .1rem;
     color: var(--color-accent);
 }
@@ -650,7 +897,7 @@ main.container {
 }
 
 .day-temps {
-    font-size: .95rem;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -667,23 +914,30 @@ main.container {
 
 .day-precip {
     color: var(--color-accent);
-    font-size: .75rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .5px;
 }
 
 .day-wind {
     color: var(--color-muted);
-    font-size: .72rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .4px;
 }
 
 .day-skeleton {
-    padding: .5rem 0;
+    padding: .65rem 0;
 }
 
 .empty-state {
     grid-column: 1 / -1;
-    padding: .75rem 0;
+    padding: .85rem 0;
     color: var(--color-muted);
-    font-size: .9rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
 }
 
 .placeholder {
@@ -691,10 +945,13 @@ main.container {
 }
 
 .weather-status {
-    min-height: 1.3em;
-    margin-bottom: .75rem;
+    min-height: 1.4em;
+    margin-bottom: .85rem;
     color: var(--color-muted);
-    font-size: .85rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .9px;
+    text-transform: uppercase;
 }
 
 .weather-status.is-error {
@@ -707,20 +964,24 @@ main.container {
 
 .weather-error h2 {
     margin-bottom: 0;
-    font-size: 1.15rem;
+    font-size: 1.35rem;
+    letter-spacing: -.5px;
+}
+
+.weather-error .eyebrow {
+    color: var(--color-danger);
 }
 
 [data-dashboard][data-state="error"] .dashboard-grid {
     display: none;
 }
 
-/* Skeleton stavy */
+/* Skeleton stavy – plochý puls, žádný gradient. */
 .skeleton {
     display: block;
-    border-radius: 6px;
-    background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-highlight) 50%, var(--skeleton-base) 75%);
-    background-size: 200% 100%;
-    animation: lambda-shimmer 1.6s linear infinite;
+    border-radius: 4px;
+    background: var(--skeleton-base);
+    animation: lambda-pulse 1.4s ease-in-out infinite;
 }
 
 .skeleton--icon,
@@ -744,9 +1005,9 @@ main.container {
     width: 60%;
 }
 
-@keyframes lambda-shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
+@keyframes lambda-pulse {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
 }
 
 .chart-skeleton {
@@ -754,25 +1015,30 @@ main.container {
     place-items: center;
     min-height: 220px;
     padding: 1rem;
+    border: 1px dashed #2a5062;
     border-radius: var(--radius-sm);
-    background:
-        repeating-linear-gradient(to right, transparent 0 15%, rgba(255, 255, 255, .05) 15% calc(15% + 1px)),
-        repeating-linear-gradient(to bottom, transparent 0 20%, rgba(255, 255, 255, .05) 20% calc(20% + 1px)),
-        var(--color-surface-2);
+    background: #071a24;
     color: var(--color-muted);
-    font-size: .85rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .9px;
     text-align: center;
+    text-transform: uppercase;
 }
 
 /* Patička a mobilní spodní navigace */
 .site-footer {
-    padding-block: 1.25rem 6rem;
+    padding-block: 1.5rem 6rem;
     border-top: var(--border);
-    font-size: .8rem;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    line-height: 1.8;
+    text-transform: uppercase;
 }
 
 .site-footer p + p {
-    margin-top: .25rem;
+    margin-top: .3rem;
 }
 
 .bottom-nav {
@@ -782,7 +1048,9 @@ main.container {
     left: 0;
     z-index: 20;
     border-top: var(--border);
-    background: rgba(18, 26, 43, .97);
+    background: rgba(6, 15, 22, .97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -794,21 +1062,39 @@ main.container {
 .bottom-nav a {
     display: grid;
     justify-items: center;
-    gap: .2rem;
-    padding: .55rem .1rem;
+    gap: .25rem;
+    padding: .6rem .1rem .7rem;
     color: var(--color-muted);
-    font-size: .68rem;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: .4px;
     text-align: center;
+    text-transform: uppercase;
+    transition: color .18s ease;
 }
 
 .bottom-nav a:hover {
-    color: var(--color-text);
-    text-decoration: none;
+    color: var(--color-accent);
 }
 
 .bottom-nav svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
+}
+
+/* Menší telefony – vyhledávání pod sebou, ať se vejde na 360 px. */
+@media (max-width: 480px) {
+    .search {
+        flex-wrap: wrap;
+    }
+
+    .search input {
+        flex-basis: 100%;
+    }
+
+    .search button {
+        width: 100%;
+    }
 }
 
 /* Větší telefon – denní karty 4 ve sloupci */
@@ -829,11 +1115,15 @@ main.container {
     }
 
     main.container {
-        padding-block: 2rem 3rem;
+        padding-block: 2.5rem 4rem;
+    }
+
+    .page-head {
+        margin-bottom: 2.5rem;
     }
 
     .site-footer {
-        padding-block: 1.5rem;
+        padding-block: 1.75rem;
     }
 
     .dashboard-grid {
@@ -865,7 +1155,7 @@ main.container {
 
     .hour-skeleton,
     .hour {
-        flex-basis: 96px;
+        flex-basis: 90px;
     }
 }
 
@@ -873,6 +1163,10 @@ main.container {
 @media (min-width: 1440px) {
     .container {
         width: min(100% - 3rem, 1320px);
+    }
+
+    main.container {
+        padding-block: 3rem 4.5rem;
     }
 
     .dashboard-grid {
@@ -911,5 +1205,13 @@ main.container {
 
     .mascot-img {
         animation: none;
+    }
+
+    .card:hover,
+    .hour:hover,
+    .day:hover,
+    .search button:hover,
+    .button:hover {
+        transform: none;
     }
 }
