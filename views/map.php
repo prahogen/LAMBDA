@@ -2,7 +2,7 @@
 /**
  * LAMBDA – interaktivní mapa (M5).
  *
- * Leaflet s tmavými dlaždicemi (CartoDB Dark Matter, bez API klíče),
+ * Leaflet s tmavými dlaždicemi (CartoDB Dark Matter, API klíč z config.php),
  * přepínač Svět / Evropa / Česko, kliknutí do mapy pro předpověď,
  * RainViewer radar s časovou osou a markery oblíbených lokalit
  * z tabulky `favorites` (pokud je databáze dostupná).
@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 $pageId = 'map';
 $configLoaded = $configLoaded ?? false;
+
+// CARTO Basemaps klíč – nepovinný, ale bez něj CARTO přidá do dlaždic vodoznak.
+$cartoKey = defined('CARTO_API_KEY') ? trim((string) CARTO_API_KEY) : '';
 
 // Leaflet je uložený lokálně – mapa nezávisí na dostupnosti CDN.
 $pageHeadAssets = '<link rel="stylesheet" href="' . e(url('public/vendor/leaflet/leaflet.css')) . '">';
@@ -68,7 +71,7 @@ $favoritesJson = htmlspecialchars(
     <p class="notice" role="status">Chybí <code>config.php</code>. Zkopírujte <code>config.example.php</code> a vyplňte údaje o databázi.</p>
 <?php endif; ?>
 
-<div class="map-page" data-map data-favorites="<?= e($favoritesJson) ?>">
+<div class="map-page" data-map data-favorites="<?= e($favoritesJson) ?>" data-carto-key="<?= e($cartoKey) ?>">
     <aside class="map-controls" aria-label="Ovládání mapy a radaru">
         <div class="map-panel-section">
             <p class="eyebrow">Pohled</p>

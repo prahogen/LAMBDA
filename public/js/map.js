@@ -11,8 +11,9 @@ import { weatherLabel } from './icons.js';
 
 const BASE_MAPS = [
     {
+        carto: true,
         url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        attribution: '&copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
     },
     {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
@@ -136,6 +137,9 @@ export function initMap(root) {
     const speedBtn = root.querySelector('[data-radar-speed]');
     const regionButtons = [...root.querySelectorAll('[data-region]')];
 
+    // CARTO Basemaps klíč z config.php (nepovinný – bez něj vznikne vodoznak).
+    const cartoKey = (root.dataset.cartoKey ?? '').trim();
+
     if (!mapEl) {
         return;
     }
@@ -172,8 +176,11 @@ export function initMap(root) {
 
     function addBaseLayer() {
         const spec = BASE_MAPS[providerIndex];
-        const layer = L.tileLayer(spec.url, {
-            attribution: spec.attribution + ' · ' + RADAR_ATTRIBUTION,
+        const tileUrl = spec.carto && cartoKey !== ''
+            ? spec.url + (spec.url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(cartoKey)
+            : spec.url;
+        const layer = L.tileLayer(tileUrl, {
+            attribution: spec.attribution,
             pane: 'basePane',
             detectRetina: true,
             maxZoom: 19,

@@ -24,6 +24,12 @@ define('DB_CHARSET', 'utf8mb4');
 // Volitelné, pokud hosting používá nestandardní port:
 // define('DB_PORT', 3306);
 
+// CARTO Basemaps – API klíč (https://carto.com/basemaps/apikey/).
+// Nepovinné: bez klíče CARTO vrací dlaždice s vodoznakem "API key required".
+// Klíč je veřejný (posílá se z prohlížeče), ale patří jen do config.php,
+// nikdy ho necommituj do gitu.
+define('CARTO_API_KEY', '');
+
 // User-Agent pro všechna serverová volání API (Open-Meteo, MET Norway, ...).
 // Formát: název/verze (URL aplikace; kontaktní e-mail).
 define('USER_AGENT', 'LAMBDA/0.1 (https://example.com/lambda; kontakt@example.com)');
