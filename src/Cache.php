@@ -38,7 +38,10 @@ final class Cache
                 return null;
             } catch (Throwable $exception) {
                 self::$databaseUsable = false;
-                error_log('LAMBDA – cache přes DB nedostupná, přepínám na soubory: ' . $exception->getMessage());
+                // 503 = DB je označená jako dočasně nedostupná, nezaplavujeme log.
+                if ((int) $exception->getCode() !== 503) {
+                    error_log('LAMBDA – cache přes DB nedostupná, přepínám na soubory: ' . $exception->getMessage());
+                }
             }
         }
 
@@ -74,7 +77,9 @@ final class Cache
                 return;
             } catch (Throwable $exception) {
                 self::$databaseUsable = false;
-                error_log('LAMBDA – zápis cache do DB selhal, použiji soubory: ' . $exception->getMessage());
+                if ((int) $exception->getCode() !== 503) {
+                    error_log('LAMBDA – zápis cache do DB selhal, použiji soubory: ' . $exception->getMessage());
+                }
             }
         }
 

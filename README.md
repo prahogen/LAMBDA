@@ -31,6 +31,8 @@ Router `dev/router.php` servíruje statické soubory z `public/` a vše ostatní
 
 Konfiguraci nastavte v `LAMBDA/config.php` (zkopírujte z `config.example.php` a upravte DB údaje i `USER_AGENT`). Bez funkční DB aplikace nespadne – cache se automaticky přesune do `runtime/cache/`, který je v `.gitignore` (kromě `.gitkeep`).
 
+Když MySQL lokálně neběží, první požadavek po dvou minutách zkusí připojení (na Windows to může trvat ~2 s). Výsledek se zapamatuje v `runtime/cache/.db-unavailable`, takže další požadavky jdou rovnou do souborové cache a jsou rychlé. Na hostingu s funkční DB se tento soubor vůbec nevytvoří.
+
 API endpoints (lze zkusit i přes `curl`):
 
 - `http://localhost:8000/api/geocode?q=Praha` → `{ "results": [ ... ] }`

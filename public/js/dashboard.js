@@ -455,7 +455,13 @@ export function initDashboard(root) {
             geolocateButton.disabled = false;
         }
         if (detected) {
-            applyLocation(detected);
+            // Stejnou lokalitu znovu nenačítáme – jen aktualizujeme hlavičku.
+            if (sameCoordinates(location, detected)) {
+                updateHeader(detected);
+            } else {
+                applyLocation(detected);
+            }
+
             return true;
         }
 
@@ -483,14 +489,9 @@ export function initDashboard(root) {
         return;
     }
 
-    // Výchozí dashboard se řídí polohou zařízení. Bez přístupu k poloze
-    // použijeme poslední vyhledanou lokalitu, dříve zjištěnou polohu, nebo Prahu.
-    setWeatherState(root, 'loading', { statusText: 'Zjišťuji vaši polohu…' });
-    useDeviceLocation(false).then((detected) => {
-        if (detected) {
-            return;
-        }
-
-        applyLocation(getLastLocation() ?? getCachedDeviceLocation() ?? serverLocation);
-    });
+    // Nejdřív hned zobrazíme předpověď pro známou lokalitu, aby stránka
+    // nečekala na povolení geolokace. Polohu zjišťujeme paralelně a dashboard
+    // případně přepneme, jakmile je k dispozici.
+    applyLocation(getLastLocation() ?? getCachedDeviceLocation() ?? serverLocation);
+    useDeviceLocation(false);
 }
