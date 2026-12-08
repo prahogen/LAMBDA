@@ -147,10 +147,19 @@ $sourceGroups = [
     ],
     [
         'id' => 'assets',
-        'title' => 'Písmo a nástroje',
-        'note' => 'Typografie a knihovny, které drží vzhled a chod aplikace.',
+        'title' => 'Ilustrace, písmo a nástroje',
+        'note' => 'Ručně kreslený maskot, typografie a knihovny, které drží vzhled a chod aplikace.',
         'sticker' => 'jasno',
         'sources' => [
+            [
+                'name' => 'Patch · ručně kreslené samolepky',
+                'kind' => 'Ilustrace · autorská tvorba',
+                'what' => 'Šest póz maskota Patch pro šest typů počasí. Samolepky ručně nakreslil Patch (aka Prahogen) – nejsou generované AI. Používají se na dashboardu, u prázdných stavů, na 404 a v chybových hlášeních.',
+                'site' => 'https://github.com/prahogen',
+                'endpoints' => [],
+                'license' => 'Autorské dílo Prahogen',
+                'cache' => '',
+            ],
             [
                 'name' => 'Google Fonts',
                 'kind' => 'API · typografie',
@@ -226,8 +235,13 @@ $internalApi = [
         <p class="eyebrow">Sticker pack</p>
         <h2 id="sticker-title">Patch a celá parta</h2>
         <p class="hint">
-            Šest póz maskota pro šest typů počasí. Samolepky se objevují u prázdných stavů,
-            chybových hlášení a podle aktuálního počasí na dashboardu.
+            Šest ručně kreslených póz maskota Patch (aka Prahogen) pro šest typů počasí.
+            Samolepky se objevují u prázdných stavů, chybových hlášení a podle aktuálního
+            počasí na dashboardu.
+        </p>
+        <p class="sticker-credit">
+            Ruční kresba:
+            <a href="https://github.com/prahogen" target="_blank" rel="noopener">Patch / Prahogen</a>
         </p>
     </div>
     <ul class="sticker-strip" aria-label="Samolepky maskota Patch">

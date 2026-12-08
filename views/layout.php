@@ -76,6 +76,7 @@ $pageId = $pageId ?? '';
             <a href="https://github.com/prahogen" target="_blank" rel="noopener">Prahogen</a>
             <span>with the use of AI</span>
         </p>
+        <p class="footer-sticker-credit">Samolepky ručně nakreslil Patch (aka Prahogen).</p>
     </div>
 </footer>
 

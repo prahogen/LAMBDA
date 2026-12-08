@@ -2050,6 +2050,25 @@ main.container {
     text-transform: uppercase;
 }
 
+.sticker-credit {
+    position: relative;
+    z-index: 1;
+    margin: .9rem 0 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .6px;
+}
+
+.sticker-credit a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.sticker-credit a:hover {
+    text-decoration: underline;
+}
+
 .sticker-item:nth-child(1) .sticker { transform: rotate(-8deg); }
 .sticker-item:nth-child(2) .sticker { transform: rotate(5deg) translateY(4px); }
 .sticker-item:nth-child(3) .sticker { transform: rotate(-3deg); }
@@ -2283,6 +2302,13 @@ main.container {
 
 .footer-credit span:last-child {
     color: var(--color-muted);
+}
+
+.footer-sticker-credit {
+    margin-top: .3rem;
+    color: var(--color-muted);
+    letter-spacing: .3px;
+    text-transform: none;
 }
 
 /* ===== Výstrahy: hledání a prázdný stav ===== */
