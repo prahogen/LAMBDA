@@ -3,8 +3,9 @@
  * LAMBDA – API RainViewer radarové mapy (GET).
  *
  * Načte seznam radarových snímků z /public/weather-maps.json (serverově,
- * cache 15 minut) a vrátí tile URL šablonu pro Leaflet spolu se seznamem
- * snímků pro časovou osu.
+ * cache 5 minut) a vrátí hostitele dlaždic + seznam snímků pro časovou osu.
+ * Klient si pro každý snímek skládá URL:
+ *   {host}{path}/256/{z}/{x}/{y}/{barva}/{volby}.png
  */
 declare(strict_types=1);
 
@@ -15,37 +16,67 @@ require_once dirname(__DIR__) . '/src/Cache.php';
 
 load_app_config();
 
+/**
+ * @param mixed $frames
+ * @return array<int, array{time: int, path: string, type: string}>
+ */
+function normalize_radar_frames(mixed $frames, string $type): array
+{
+    if (!is_array($frames)) {
+        return [];
+    }
+
+    $normalized = [];
+    foreach ($frames as $frame) {
+        if (!is_array($frame)) {
+            continue;
+        }
+
+        $time = (int) ($frame['time'] ?? 0);
+        $path = is_string($frame['path'] ?? null) ? trim((string) $frame['path']) : '';
+        if ($time <= 0 || $path === '') {
+            continue;
+        }
+
+        $normalized[] = [
+            'time' => $time,
+            'path' => $path,
+            'type' => $type,
+        ];
+    }
+
+    usort($normalized, static fn (array $a, array $b): int => $a['time'] <=> $b['time']);
+
+    return $normalized;
+}
+
 try {
     $cache = new Cache();
-    $payload = $cache->remember('tiles:rainviewer:v2', 900, static function (): array {
+    $payload = $cache->remember('tiles:rainviewer:v3', 300, static function (): array {
         $data = (new Http())->get('https://api.rainviewer.com/public/weather-maps.json');
 
         $radar = is_array($data['radar'] ?? null) ? $data['radar'] : [];
-        $past = is_array($radar['past'] ?? null) ? $radar['past'] : [];
+        $past = normalize_radar_frames($radar['past'] ?? null, 'past');
+        $nowcast = normalize_radar_frames($radar['nowcast'] ?? null, 'forecast');
 
-        usort($past, static function (array $a, array $b): int {
-            return (int) ($b['time'] ?? 0) - (int) ($a['time'] ?? 0);
-        });
+        // Posledních 8 skutečných snímků + předpověď na dalších ~30 minut.
+        $past = array_slice($past, -8);
+        $frames = array_values(array_merge($past, $nowcast));
 
-        $host = is_string($data['host'] ?? null) ? (string) $data['host'] : 'https://tilecache.rainviewer.com';
-        $frames = array_slice($past, 0, 6); // posledních ~6 snímků (nejnovější první)
+        $host = is_string($data['host'] ?? null) ? rtrim((string) $data['host'], '/') : 'https://tilecache.rainviewer.com';
+        $latestPast = $past !== [] ? $past[count($past) - 1] : null;
 
-        $latest = null;
+        // Zpětná kompatibilita: šablona pro nejnovější skutečný snímek.
         $template = null;
-        if ($frames !== []) {
-            $latest = [
-                'time' => (int) ($frames[0]['time'] ?? 0),
-                'path' => (string) ($frames[0]['path'] ?? ''),
-            ];
-            $path = rtrim($latest['path'], '/');
-            // Dlaždice pro konkrétní čas: {z}, {x}, {y} doplní Leaflet, {time} klient.
-            $template = $host . $path . '/{z}/{x}/{y}/{time}/256/1/0-0/0.png';
+        if ($latestPast !== null) {
+            $template = $host . rtrim($latestPast['path'], '/') . '/256/{z}/{x}/{y}/2/1_1.png';
         }
 
         return [
-            'latest' => $latest,
+            'host' => $host,
+            'latest' => $latestPast,
             'tiles' => $template,
-            'frames' => array_values($frames),
+            'frames' => $frames,
         ];
     });
 

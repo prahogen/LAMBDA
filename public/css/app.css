@@ -1429,54 +1429,97 @@ main.container {
     }
 }
 
-/* ===== Mapa (M5) ===== */
-.page-map .container,
-.page-map main.container {
-    width: 100%;
-    max-width: none;
-    padding: 0;
-    margin: 0;
+/* ===== Interaktivní mapa (M5) ===== */
+.map-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin-top: .5rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow: hidden;
 }
 
-.map-page {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    height: 100vh;
+.map-wrap {
+    position: relative;
+    order: 1;
+    width: 100%;
+    height: clamp(360px, 56vh, 520px);
     overflow: hidden;
 }
 
 #map {
     width: 100%;
-    height: 100vh;
+    height: 100%;
+    min-height: 0;
     background: #07141c;
     z-index: 0;
-    touch-action: none;
-}
-
-.map-wrap {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
 }
 
 .map-controls {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    right: 1rem;
+    position: static;
+    order: 2;
     z-index: 20;
     display: flex;
     flex-direction: column;
-    gap: .75rem;
-    padding: 1rem;
-    max-width: 340px;
-    background: rgba(11, 26, 38, .85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: var(--border);
-    border-radius: var(--radius);
+    gap: .9rem;
+    padding: 1rem 1.1rem 1.25rem;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: var(--color-surface);
+    border: 0;
+    border-top: var(--border);
+    border-radius: 0;
     color: var(--color-text);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.map-panel-section {
+    display: grid;
+    gap: .6rem;
+}
+
+.map-panel-section .eyebrow {
+    margin: 0;
+}
+
+.map-regions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .25rem;
+    padding: .25rem;
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: #07141c;
+}
+
+.map-region {
+    padding: .5rem .4rem;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.map-region:hover {
+    color: var(--color-text);
+}
+
+.map-region.is-active {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px rgba(111, 211, 232, .35);
 }
 
 .radar-controls {
@@ -1484,6 +1527,12 @@ main.container {
     gap: .5rem;
     flex-wrap: wrap;
     align-items: center;
+}
+
+.radar-controls .button {
+    margin-top: 0;
+    padding: .55rem .7rem;
+    font-size: 9px;
 }
 
 .radar-timeline-wrap {
@@ -1529,40 +1578,200 @@ main.container {
     box-shadow: 0 0 0 2px rgba(111, 211, 232, .4);
 }
 
-/* Desktop – boční panel s ovládáním, mapa 600 px. */
-@media (min-width: 768px) {
+.radar-frame--forecast {
+    border-style: dashed;
+    border-color: rgba(139, 138, 217, .45);
+    color: var(--color-accent-2);
+}
+
+.map-help {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.map-legend {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    gap: .9rem;
+    padding: .45rem .65rem;
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(8, 20, 30, .85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.map-legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.map-legend-dot--probe {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 2px rgba(111, 211, 232, .25);
+}
+
+.map-legend-dot--fav {
+    background: var(--color-accent-2);
+}
+
+/* Popup v mapě – tmavý, ve stylu aplikace. */
+.map-popup {
+    display: grid;
+    gap: .3rem;
+    min-width: 190px;
+    color: var(--color-text);
+}
+
+.map-popup-title {
+    font-family: var(--font-heading, inherit);
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.map-popup-coords {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.map-popup-temperature {
+    margin: .15rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.map-popup-description {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 12px;
+}
+
+.map-popup-metrics {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+.map-popup-link {
+    margin-top: .45rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.map-popup-link:hover {
+    text-decoration: underline;
+}
+
+.map-page .leaflet-popup-content-wrapper {
+    background: #0b1a26;
+    color: var(--color-text);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+}
+
+.map-page .leaflet-popup-tip {
+    background: #0b1a26;
+    border: var(--border);
+}
+
+.map-page .leaflet-popup-content {
+    margin: .85rem .95rem;
+}
+
+.map-page .leaflet-container a.leaflet-popup-close-button {
+    color: var(--color-muted);
+}
+
+.map-page .leaflet-control-attribution {
+    background: rgba(8, 20, 30, .82);
+    color: var(--color-muted);
+    font-size: 10px;
+}
+
+.map-page .leaflet-control-attribution a {
+    color: var(--color-accent);
+}
+
+.map-page .leaflet-bar a {
+    background: #0b1a26;
+    color: var(--color-text);
+    border-color: var(--color-line);
+}
+
+.map-page .leaflet-bar a:hover {
+    background: #10283a;
+    color: var(--color-accent);
+}
+
+/* Desktop – boční panel s ovládáním, mapa v kartě. */
+@media (min-width: 900px) {
     .map-page {
-        grid-template-columns: 300px 1fr;
+        display: grid;
+        grid-template-columns: 320px 1fr;
         grid-template-rows: 1fr;
-        height: 600px;
-        margin-top: 1rem;
+        height: clamp(560px, 72vh, 760px);
+    }
+
+    .map-wrap {
+        order: 0;
+        height: 100%;
+        min-height: 0;
     }
 
     #map {
         height: 100%;
-    }
-
-    .map-wrap {
-        height: 100%;
-        position: relative;
-        overflow: hidden;
+        min-height: 0;
     }
 
     .map-controls {
-        position: sticky;
-        top: 0;
-        left: 0;
+        order: 0;
+        position: relative;
+        top: auto;
+        left: auto;
         right: auto;
-        max-width: none;
-        width: 300px;
+        width: 100%;
         height: 100%;
+        max-width: none;
+        max-height: none;
+        padding: 1.25rem;
         overflow-y: auto;
-        background: var(--color-surface);
-        border: none;
+        border: 0;
         border-right: var(--border);
         border-radius: 0;
+        background: var(--color-surface);
         box-shadow: none;
-        padding: 1.5rem 1rem;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 }
 

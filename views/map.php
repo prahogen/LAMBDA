@@ -1,9 +1,10 @@
 <?php
 /**
- * LAMBDA – stránka mapy (M5).
+ * LAMBDA – interaktivní mapa (M5).
  *
- * Leaflet mapa s tmavými dlaždicemi (CartoDB Dark Matter, bez API klíče),
- * RainViewer radarová vrstva s časovou osou a markery oblíbených lokalit
+ * Leaflet s tmavými dlaždicemi (CartoDB Dark Matter, bez API klíče),
+ * přepínač Svět / Evropa / Česko, kliknutí do mapy pro předpověď,
+ * RainViewer radar s časovou osou a markery oblíbených lokalit
  * z tabulky `favorites` (pokud je databáze dostupná).
  */
 declare(strict_types=1);
@@ -11,9 +12,9 @@ declare(strict_types=1);
 $pageId = 'map';
 $configLoaded = $configLoaded ?? false;
 
-// Vlastní styly a skripty stránky se vloží do layoutu (head / konec body).
-$pageHeadAssets = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />';
-$pageBodyAssets = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>';
+// Leaflet je uložený lokálně – mapa nezávisí na dostupnosti CDN.
+$pageHeadAssets = '<link rel="stylesheet" href="' . e(url('public/vendor/leaflet/leaflet.css')) . '">';
+$pageBodyAssets = '<script src="' . e(url('public/vendor/leaflet/leaflet.js')) . '"></script>';
 
 // Oblíbené lokality z tabulky favorites (anonymní cookie token).
 $favorites = [];
@@ -55,9 +56,12 @@ $favoritesJson = htmlspecialchars(
 );
 ?>
 <section class="page-head" aria-labelledby="page-title">
-    <p class="eyebrow">04 / Mapy</p>
-    <h1 id="page-title">Meteorologické mapy</h1>
-    <p class="subtitle">Radar srážek RainViewer s časovou osou nad tmavou mapou. Žádný API klíč není potřeba.</p>
+    <p class="eyebrow">04 / Interaktivní mapa</p>
+    <h1 id="page-title">Mapa světa</h1>
+    <p class="subtitle">
+        Svět, Evropa i Česko v jednom přehledu. Klikněte kamkoli do mapy pro aktuální počasí,
+        zapněte radar srážek a procházejte snímky v čase.
+    </p>
 </section>
 
 <?php if (!$configLoaded): ?>
@@ -65,19 +69,37 @@ $favoritesJson = htmlspecialchars(
 <?php endif; ?>
 
 <div class="map-page" data-map data-favorites="<?= e($favoritesJson) ?>">
-    <aside class="map-controls" aria-label="Ovládání radarové vrstvy">
-        <p class="eyebrow">Radar srážek</p>
-        <div class="radar-controls">
-            <button type="button" class="button" data-radar-play>▶ Přehrávat</button>
-            <button type="button" class="button" data-radar-speed>Rychlost: 1×</button>
+    <aside class="map-controls" aria-label="Ovládání mapy a radaru">
+        <div class="map-panel-section">
+            <p class="eyebrow">Pohled</p>
+            <div class="map-regions" role="group" aria-label="Přiblížení mapy">
+                <button type="button" class="map-region" data-region="world">Svět</button>
+                <button type="button" class="map-region" data-region="europe">Evropa</button>
+                <button type="button" class="map-region is-active" data-region="czechia">Česko</button>
+            </div>
         </div>
-        <div class="radar-timeline-wrap">
-            <div class="radar-timeline" data-radar-timeline role="list" aria-label="Snímky radaru"></div>
+
+        <div class="map-panel-section">
+            <p class="eyebrow">Radar srážek</p>
+            <div class="radar-controls">
+                <button type="button" class="button" data-radar-play>▶ Přehrávat</button>
+                <button type="button" class="button" data-radar-speed>Rychlost: 1×</button>
+            </div>
+            <div class="radar-timeline-wrap">
+                <div class="radar-timeline" data-radar-timeline role="list" aria-label="Snímky radaru"></div>
+            </div>
+            <p class="hint" data-radar-status>Načítám radarová data…</p>
         </div>
-        <p class="hint" data-radar-status>Načítám radarová data…</p>
+
+        <p class="map-help">Kliknutím do mapy zobrazíte předpověď pro dané místo.</p>
     </aside>
+
     <div class="map-wrap">
-        <div id="map" aria-label="Mapa s vrstvou radaru srážek"></div>
+        <div id="map" aria-label="Interaktivní mapa světa s vrstvou radaru srážek"></div>
+        <div class="map-legend" aria-hidden="true">
+            <span><i class="map-legend-dot map-legend-dot--probe"></i>vybrané místo</span>
+            <span><i class="map-legend-dot map-legend-dot--fav"></i>oblíbené</span>
+        </div>
     </div>
 </div>
 
