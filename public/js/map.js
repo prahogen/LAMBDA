@@ -507,7 +507,10 @@ export function initMap(root) {
                 opacity: 0.8,
                 pane: 'radarPane',
                 updateWhenIdle: false,
-                maxNativeZoom: 10,
+                // RainViewer poskytuje radarové dlaždice jen do zoomu 7.
+                // Při větším přiblížení je Leaflet zvětší (jinak vrací
+                // dlaždici s textem "Zoom level not supported").
+                maxNativeZoom: 7,
                 maxZoom: 18,
             }).addTo(map);
 
