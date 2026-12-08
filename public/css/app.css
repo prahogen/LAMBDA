@@ -767,13 +767,14 @@ main.container {
     width: 82px;
     height: 82px;
     object-fit: contain;
-    opacity: .94;
-    animation: lambda-mascot-float 3s ease-in-out infinite;
+    opacity: .96;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .45));
+    animation: lambda-mascot-float 4.5s ease-in-out infinite;
 }
 
 @keyframes lambda-mascot-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(-3deg) translateY(-4px); }
 }
 
 /* Pás hodinové předpovědi a denní mřížka */
@@ -1962,3 +1963,391 @@ main.container {
     color: var(--color-warning);
     background: rgba(240, 168, 120, .08);
 }
+
+/* ===== Samolepky a sticker sheet ===== */
+.sticker {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .45));
+    transition: transform .25s ease, filter .25s ease;
+}
+
+.sticker--error {
+    width: 128px;
+    height: 128px;
+    margin: 1.5rem auto 0;
+    transform: rotate(-5deg);
+}
+
+.sticker--group {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 auto;
+    transform: rotate(-6deg);
+}
+
+.sticker-sheet {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    padding: 1.35rem;
+    overflow: hidden;
+    border: var(--border);
+    border-radius: var(--radius);
+    background:
+        radial-gradient(120% 140% at 85% 10%, rgba(139, 138, 217, .16), transparent 55%),
+        linear-gradient(160deg, var(--color-surface-2), var(--color-surface));
+}
+
+.sticker-sheet-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.sticker-sheet h2 {
+    margin: 0 0 .35rem;
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    letter-spacing: -.02em;
+}
+
+.sticker-sheet .hint {
+    max-width: 54ch;
+    margin-top: 0;
+}
+
+.sticker-strip {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sticker-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    min-width: 64px;
+}
+
+.sticker-item .sticker {
+    width: clamp(64px, 9vw, 92px);
+    height: auto;
+}
+
+.sticker-item span {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.sticker-item:nth-child(1) .sticker { transform: rotate(-8deg); }
+.sticker-item:nth-child(2) .sticker { transform: rotate(5deg) translateY(4px); }
+.sticker-item:nth-child(3) .sticker { transform: rotate(-3deg); }
+.sticker-item:nth-child(4) .sticker { transform: rotate(7deg) translateY(3px); }
+.sticker-item:nth-child(5) .sticker { transform: rotate(-6deg); }
+.sticker-item:nth-child(6) .sticker { transform: rotate(4deg) translateY(5px); }
+
+.sticker-item:hover .sticker,
+.sticker:hover {
+    transform: rotate(0) translateY(-3px) scale(1.05);
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .5));
+}
+
+/* ===== Zdroje a API ===== */
+.sources-intro {
+    max-width: 66ch;
+    margin-bottom: 2rem;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.sources-group {
+    margin-top: 2.75rem;
+}
+
+.sources-group-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+}
+
+.sources-group-head h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    letter-spacing: -.02em;
+}
+
+.sources-group-head .eyebrow {
+    margin-bottom: .3rem;
+}
+
+.sources-group-head .hint {
+    margin-top: .25rem;
+}
+
+.sources-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.source-card {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    padding: 1.15rem;
+}
+
+.source-kind {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.source-card h3 {
+    margin: .2rem 0 0;
+    font-size: 1.15rem;
+    letter-spacing: -.01em;
+}
+
+.source-what {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+.source-endpoints {
+    display: grid;
+    gap: .35rem;
+    margin: 0;
+    padding: .65rem .75rem;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-xs);
+    background: rgba(0, 0, 0, .18);
+    list-style: none;
+}
+
+.source-endpoints code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.source-meta {
+    display: grid;
+    gap: .45rem;
+    margin: 0;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line-soft);
+}
+
+.source-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.source-meta dt {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.source-meta dd {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 11.5px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.source-link {
+    margin-top: auto;
+    padding-top: .35rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .7px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.source-link:hover {
+    text-decoration: underline;
+}
+
+.internal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.link-list {
+    display: grid;
+    gap: .8rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-list li {
+    display: grid;
+    gap: .2rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line-soft);
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.link-list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.link-list code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.link-list strong {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.sources-footnote {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: var(--border);
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sources-footnote a {
+    color: var(--color-accent);
+}
+
+/* ===== Patička: odkazy a kredit ===== */
+.site-footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    margin-top: .45rem;
+}
+
+.footer-credit {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .55rem;
+    color: var(--color-text);
+    letter-spacing: .3px;
+    text-transform: none;
+}
+
+.footer-credit-mark {
+    color: var(--color-accent);
+    font-size: 13px;
+}
+
+.footer-credit span:last-child {
+    color: var(--color-muted);
+}
+
+/* ===== Výstrahy: hledání a prázdný stav ===== */
+.alerts-search {
+    margin-bottom: 1.75rem;
+}
+
+.alerts-search .search {
+    max-width: 44rem;
+}
+
+.alerts-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    padding: 2.5rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.alerts-empty[hidden] {
+    display: none;
+}
+
+.alerts-empty-sticker {
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    transform: rotate(-5deg);
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .45));
+}
+
+.alerts-empty .empty-state {
+    grid-column: auto;
+    padding: 0;
+}
+
+@media (min-width: 768px) {
+    .sticker-sheet {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        align-items: center;
+        padding: 1.75rem;
+    }
+
+    .sources-grid,
+    .internal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1440px) {
+    .sources-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker,
+    .sticker-item:hover .sticker,
+    .sticker:hover {
+        transform: none;
+        transition: none;
+    }
+}
+

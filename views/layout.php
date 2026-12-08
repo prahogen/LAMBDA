@@ -53,6 +53,7 @@ $pageId = $pageId ?? '';
                 <li><a href="<?= e(url('/compare')) ?>">Porovnání</a></li>
                 <li><a href="<?= e(url('/history')) ?>">Historie</a></li>
                 <li><a href="<?= e(url('/alerts')) ?>">Výstrahy</a></li>
+                <li><a href="<?= e(url('/sources')) ?>">Zdroje</a></li>
             </ul>
         </nav>
     </div>
@@ -65,7 +66,16 @@ $pageId = $pageId ?? '';
 <footer class="site-footer">
     <div class="container">
         <p>LAMBDA · přehled počasí z více meteorologických zdrojů</p>
-        <p>Data Open-Meteo · serverová cache 10 minut · časy v pásmu lokality</p>
+        <p>Data Open-Meteo · MET Norway · MeteoAlarm · RainViewer · časy v pásmu lokality</p>
+        <p class="footer-links">
+            <a href="<?= e(url('/sources')) ?>">Zdroje a API</a>
+            <a href="https://github.com/prahogen/LAMBDA" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p class="footer-credit">
+            <span class="footer-credit-mark" aria-hidden="true">λ</span>
+            <a href="https://github.com/prahogen" target="_blank" rel="noopener">Prahogen</a>
+            <span>with the use of AI</span>
+        </p>
     </div>
 </footer>
 

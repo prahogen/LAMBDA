@@ -53,14 +53,24 @@ final class MeteoAlarm
             return $alerts;
         }
 
+        // Feed obsahuje stejnou výstrahu vícekrát (jednou pro každou část oblasti).
+        // Deduplikujeme podle CAP identifieru, aby se v DB ani ve fallbacku neopakovala.
+        $unique = [];
         foreach ($entries as $entry) {
             $alert = $this->mapEntry($xpath, $entry);
-            if ($alert !== null) {
-                $alerts[] = $alert;
+            if ($alert === null) {
+                continue;
             }
+
+            $key = $alert['external_id'] !== '' ? $alert['external_id'] : $alert['hash'];
+            if (isset($unique[$key])) {
+                continue;
+            }
+
+            $unique[$key] = $alert;
         }
 
-        return $alerts;
+        return array_values($unique);
     }
 
     /**

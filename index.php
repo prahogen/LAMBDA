@@ -123,19 +123,33 @@ $router->get('/alerts', static function (array $params): void {
             'configLoaded' => APP_CONFIG_LOADED,
             'alerts' => [],
             'alertError' => 'Parametr area je příliš dlouhý.',
+            'alertQuery' => '',
+            'area' => '',
         ], 'LAMBDA – Výstrahy');
 
         return;
     }
 
     $loaded = lambda_load_alerts($area);
+    $query = clean_text_param(query_param('q'), 100);
 
     render_view('alerts', [
         'configLoaded' => APP_CONFIG_LOADED,
         'alerts' => $loaded['alerts'],
         'alertError' => $loaded['error'],
+        'alertQuery' => $query,
+        'area' => $area ?? '',
     ], 'LAMBDA – Výstrahy');
 });
+
+// Zdroje a API – přehled všech externích služeb, ze kterých aplikace čerpá.
+foreach (['/sources', '/zdroje'] as $sourcesPath) {
+    $router->get($sourcesPath, static function (array $params): void {
+        render_view('sources', [
+            'configLoaded' => APP_CONFIG_LOADED,
+        ], 'LAMBDA – Zdroje a API');
+    });
+}
 
 // Stránka porovnání (M6) – Open-Meteo versus MET Norway po hodinách.
 $router->get('/compare', static function (array $params): void {

@@ -128,3 +128,109 @@ function lambda_severity_color(string $severity): string
         default => '#f0a878',
     };
 }
+
+/**
+ * Normalizuje text pro hledání – malá písmena, bez diakritiky a přebytečných mezer.
+ */
+function lambda_search_normalize(string $text): string
+{
+    $text = trim($text);
+    if ($text === '') {
+        return '';
+    }
+
+    if (function_exists('iconv')) {
+        $converted = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+        if (is_string($converted) && $converted !== '') {
+            $text = $converted;
+        }
+    }
+
+    $text = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
+    $text = (string) preg_replace('/\s+/', ' ', $text);
+
+    return trim($text);
+}
+
+/**
+ * Vrátí české ekvivalenty anglických jevů z feedu, aby šlo hledat česky.
+ * Hledaný text i výstup jsou normalizované (bez diakritiky, malá písmena).
+ */
+function lambda_alert_czech_keywords(string $text): string
+{
+    $normalized = lambda_search_normalize($text);
+    if ($normalized === '') {
+        return '';
+    }
+
+    $map = [
+        'snow' => 'snih snezeni snihovy snihova',
+        'ice' => 'led naledi ledovka namraza',
+        'wind' => 'vitr vetrny vetrna',
+        'rain' => 'dest destovy destova srazky',
+        'thunderstorm' => 'bourka bourky bourka',
+        'fog' => 'mlha mlhy',
+        'high temperature' => 'horko vedro vysoke teploty',
+        'low temperature' => 'mraz nizke teploty zima',
+        'extreme high temperature' => 'horko vedro extremni teploty',
+        'extreme low temperature' => 'mraz extremni zima',
+        'avalanche' => 'lavina laviny lavinovy',
+        'forest fire' => 'pozar pozary',
+        'drought' => 'sucho',
+        'flood' => 'povoden povodne zaplava',
+        'blizzard' => 'vanice',
+        'hail' => 'kroupy',
+        'tornado' => 'tornado',
+        'coastal event' => 'pobrezi',
+        'warning' => 'vystraha vystrahy',
+        'yellow' => 'zluta',
+        'orange' => 'oranzova',
+        'red' => 'cervena',
+        'czechia' => 'cesko ceska',
+    ];
+
+    $keywords = [];
+    foreach ($map as $needle => $czech) {
+        if (str_contains($normalized, $needle)) {
+            $keywords[] = $czech;
+        }
+    }
+
+    return implode(' ', $keywords);
+}
+
+/**
+ * Vrátí normalizovaný text výstrahy, ve kterém se hledá.
+ */
+function lambda_alert_search_haystack(array $alert): string
+{
+    $base = lambda_search_normalize(implode(' ', [
+        (string) ($alert['title'] ?? ''),
+        (string) ($alert['area'] ?? ''),
+        (string) ($alert['description'] ?? ''),
+        (string) ($alert['severity'] ?? ''),
+        (string) ($alert['source'] ?? ''),
+    ]));
+
+    return trim($base . ' ' . lambda_alert_czech_keywords($base));
+}
+
+/**
+ * Zjistí, zda výstraha odpovídá hledanému výrazu. Všechny slova musí být obsažena.
+ */
+function lambda_alert_matches(array $alert, string $query): bool
+{
+    $normalized = lambda_search_normalize($query);
+    if ($normalized === '') {
+        return true;
+    }
+
+    $haystack = lambda_alert_search_haystack($alert);
+    foreach (preg_split('/\s+/', $normalized) ?: [] as $term) {
+        if ($term !== '' && !str_contains($haystack, $term)) {
+            return false;
+        }
+    }
+
+    return true;
+}
