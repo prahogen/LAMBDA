@@ -40,6 +40,7 @@ function lambda_load_alerts(?string $area): array
 
     $alerts = [];
     $pdo = null;
+    $dbFailed = false;
 
     try {
         $pdo = Db::connection();
@@ -74,12 +75,14 @@ function lambda_load_alerts(?string $area): array
             }
         }
     } catch (Throwable $exception) {
+        $dbFailed = true;
         error_log('LAMBDA – alerts DB selhalo: ' . $exception->getMessage());
     }
 
-    if ($pdo === null) {
-        // Databáze nedostupná – vrátíme čerstvá data z feedu (bez id z DB),
-        // volitelná filtrace podle oblasti se uplatní přímo zde.
+    if ($dbFailed || $pdo === null) {
+        // Databáze nedostupná nebo neúplné schéma (chybí tabulka alerts):
+        // výstrahy se musí zobrazit i tak, přímo z čerstvého feedu.
+        $alerts = [];
         foreach ($fresh as $alert) {
             if ($area !== null && $area !== '' && $alert['area'] !== $area) {
                 continue;
