@@ -9,6 +9,7 @@ import { initHistory } from './history.js';
 import { initMap } from './map.js';
 import { initCompare } from './compare.js';
 import { initAlerts } from './alerts.js';
+import { initAlertsBanner } from './alerts-banner.js';
 
 function init() {
     const page = document.body?.dataset.page ?? '';
@@ -17,6 +18,11 @@ function init() {
         const root = document.querySelector('[data-dashboard]');
         if (root) {
             initDashboard(root);
+        }
+
+        const alertsBanner = document.querySelector('[data-alerts-banner]');
+        if (alertsBanner) {
+            initAlertsBanner(alertsBanner);
         }
     } else if (page === 'history') {
         const root = document.querySelector('[data-history]');

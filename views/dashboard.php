@@ -51,6 +51,8 @@ $pageId = 'dashboard';
     <p class="subtitle" data-location-subtitle><?= e($locationMeta) ?></p>
 </section>
 
+<div data-alerts-banner hidden></div>
+
 <?php if (!$configLoaded): ?>
     <p class="notice" role="status">Chybí <code>config.php</code>. Zkopírujte <code>config.example.php</code> a vyplňte údaje o databázi.</p>
 <?php endif; ?>

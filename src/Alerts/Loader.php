@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/MeteoAlarm.php';
 require_once dirname(__DIR__, 2) . '/src/Db.php';
+require_once dirname(__DIR__, 2) . '/src/Cache.php';
 
 /**
  * Načte aktuální výstrahy z MeteoAlarm feedu, uloží nové do tabulky `alerts`
@@ -21,12 +22,20 @@ function lambda_load_alerts(?string $area): array
     $now = gmdate('Y-m-d H:i:s');
     $fresh = [];
     $feedError = null;
+    $cache = new Cache();
+    $cached = $cache->get('alerts:feed:cz');
 
-    try {
-        $fresh = (new MeteoAlarm())->fetch();
-    } catch (Throwable $exception) {
-        $feedError = $exception->getMessage();
-        error_log('LAMBDA – MeteoAlarm feed selhal: ' . $feedError);
+    if (is_array($cached)) {
+        // Feed se nemění každou sekundu – 10 minut šetří MeteoAlarm i dashboard.
+        $fresh = $cached;
+    } else {
+        try {
+            $fresh = (new MeteoAlarm())->fetch();
+            $cache->set('alerts:feed:cz', $fresh, 600);
+        } catch (Throwable $exception) {
+            $feedError = $exception->getMessage();
+            error_log('LAMBDA – MeteoAlarm feed selhal: ' . $feedError);
+        }
     }
 
     $alerts = [];
