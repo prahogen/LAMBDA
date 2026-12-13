@@ -40,6 +40,12 @@ API endpoints (lze zkusit i přes `curl`):
 
 Předpověď se cacheuje 10 minut, geocoding 24 hodin. Při chybě API vrátí endpoint JSON s klíčem `error` a HTTP 502.
 
+## DNS a databáze
+
+Podrobný postup pro doménu a MySQL je v [docs/DNS-A-DATABAZE.md](docs/DNS-A-DATABAZE.md) –
+DNS záznamy (A, CNAME, TXT, MX, propagace, SSL) i založení databáze, import
+schématu, ověření a záloha.
+
 ## Struktura
 
 ```
